@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>互動網頁總站｜Interactive Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121a30;
+      --card: rgba(20, 29, 54, 0.78);
+      --card-border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #06b6d4;
+      --pill-bg: rgba(99, 102, 241, 0.14);
+      --shadow: 0 20px 45px rgba(2, 6, 23, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-soft: #ffffff;
+      --card: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #4f46e5;
+      --accent-2: #0891b2;
+      --pill-bg: rgba(79, 70, 229, 0.1);
+      --shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.18), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .brand h1 {
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, var(--text) 10%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 1rem;
+    }
+
+    .theme-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .theme-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      backdrop-filter: blur(14px);
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); }
+    .stat-value { font-size: 1.5rem; font-weight: 800; margin-top: 2px; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 26px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-wrap input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .filter-pill:hover { color: var(--text); border-color: var(--accent); }
+    .filter-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: var(--card-accent, var(--accent));
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--card-accent, var(--accent));
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      background: var(--pill-bg);
+    }
+
+    .card-cat {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--text);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .open-link {
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 52px 20px;
+      background: var(--card);
+      border: 1px dashed var(--card-border);
+      border-radius: 20px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 56px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1 id="siteTitle">互動網頁總站</h1>
+        <p id="siteSubtitle">整合教學、科普、筆記與專題的生動互動網頁收藏庫</p>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="切換深淺主題">
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">切換淺色模式</span>
+      </button>
+    </header>
+
+    <section class="stats" aria-label="網站統計">
+      <div class="stat-card">
+        <div class="stat-label">已收錄互動網頁</div>
+        <div class="stat-value" id="statCount">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">主題分類數</div>
+        <div class="stat-value" id="statCats">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">最後更新日期</div>
+        <div class="stat-value" id="statUpdated">—</div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="搜尋與篩選">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="search" placeholder="搜尋標題、關鍵字或標籤..." autocomplete="off" />
+      </div>
+      <div class="filters" id="filterBar"></div>
+    </section>
+
+    <main class="grid" id="cardGrid"></main>
+
+    <footer>
+      由 Antigravity <code>/網頁</code> 工作流自動整合與發佈 · Hosted on GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const FALLBACK_DATA = {
+      siteTitle: "互動網頁總站",
+      siteSubtitle: "整合教學、科普、筆記與專題的生動互動網頁收藏庫",
+      updatedAt: "2026-12-05",
+      pages: [
+        {
+          slug: "welcome-demo",
+          title: "互動網頁總站使用指南（範例頁）",
+          category: "系統示範",
+          tags: ["教學", "互動範例", "GitHub Pages"],
+          summary: "示範總站的互動元件能力：分頁切換、摺疊解析、即時互動測驗與動態視覺回饋。",
+          date: "2026-12-05",
+          path: "pages/welcome-demo/index.html",
+          icon: "✨",
+          accent: "#6366f1"
+        }
+      ]
+    };
+
+    let allPages = [];
+    let activeCategory = "全部";
+    let keyword = "";
+
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeText = document.getElementById("themeText");
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("hub-theme", theme);
+      if (theme === "light") {
+        themeIcon.textContent = "☀️";
+        themeText.textContent = "切換深色模式";
+      } else {
+        themeIcon.textContent = "🌙";
+        themeText.textContent = "切換淺色模式";
+      }
+    }
+
+    applyTheme(localStorage.getItem("hub-theme") || "dark");
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "light" ? "dark" : "light");
+    });
+
+    function renderFilters() {
+      const categories = ["全部", ...new Set(allPages.map((p) => p.category || "未分類"))];
+      const bar = document.getElementById("filterBar");
+      bar.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-pill" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderFilters();
+          renderCards();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardGrid");
+      const q = keyword.trim().toLowerCase();
+      const filtered = allPages.filter((p) => {
+        const matchCat = activeCategory === "全部" || (p.category || "未分類") === activeCategory;
+        const haystack = [p.title, p.summary, p.category, ...(p.tags || [])].join(" ").toLowerCase();
+        const matchQ = !q || haystack.includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">找不到符合條件的互動網頁，試試清除搜尋關鍵字或切換分類。</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (p) => `
+          <a class="card" href="${p.path}" style="--card-accent:${p.accent || "#6366f1"}">
+            <div class="card-top">
+              <div class="card-icon">${p.icon || "🌐"}</div>
+              <span class="card-cat">${p.category || "專題"}</span>
+            </div>
+            <h2>${p.title}</h2>
+            <p>${p.summary || ""}</p>
+            <div class="tags">
+              ${(p.tags || []).map((t) => `<span class="tag">#${t}</span>`).join("")}
+            </div>
+            <div class="card-foot">
+              <span>📅 ${p.date || ""}</span>
+              <span class="open-link">開啟互動頁 →</span>
+            </div>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      keyword = e.target.value;
+      renderCards();
+    });
+
+    async function init() {
+      let data = FALLBACK_DATA;
+      try {
+        const res = await fetch("./pages.json", { cache: "no-store" });
+        if (res.ok) data = await res.json();
+      } catch (_) {
+        // 本機直接開啟 file:// 時自動使用內建資料
+      }
+      document.getElementById("siteTitle").textContent = data.siteTitle || "互動網頁總站";
+      document.getElementById("siteSubtitle").textContent = data.siteSubtitle || "";
+      allPages = (data.pages || []).slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      document.getElementById("statCount").textContent = `${allPages.length} 頁`;
+      document.getElementById("statCats").textContent = `${new Set(allPages.map((p) => p.category)).size} 類`;
+      document.getElementById("statUpdated").textContent = data.updatedAt || "—";
+      renderFilters();
+      renderCards();
+    }
+
+    init();
+  </script>
+</body>
+</html>

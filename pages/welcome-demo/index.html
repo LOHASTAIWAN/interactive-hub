@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>互動網頁總站使用指南（範例頁）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: rgba(20, 29, 54, 0.82);
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #06b6d4;
+      --ok: #10b981;
+      --err: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans TC", sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.25), transparent 40%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 28px;
+    }
+    .back-link {
+      color: var(--accent-2); text-decoration: none; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .hero {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 32px; margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(99, 102, 241, 0.2); color: #c7d2fe;
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 10px; }
+    .hero p { color: var(--muted); }
+
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); cursor: pointer; font-weight: 700;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .panel {
+      display: none; background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px; margin-bottom: 24px;
+      animation: fadeIn 0.25s ease;
+    }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    details {
+      background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 18px; margin-top: 12px;
+    }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { margin-top: 8px; color: var(--muted); }
+
+    .quiz-opt {
+      display: block; width: 100%; text-align: left; margin-top: 10px;
+      padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.6); color: var(--text); cursor: pointer;
+      font-size: 0.96rem; transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .quiz-opt:hover { border-color: var(--accent-2); transform: translateX(4px); }
+    .quiz-opt.correct { border-color: var(--ok); background: rgba(16, 185, 129, 0.18); }
+    .quiz-opt.wrong { border-color: var(--err); background: rgba(244, 63, 94, 0.16); }
+    #quizFeedback { margin-top: 14px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="../../index.html">← 返回互動網頁總站</a>
+      <span style="color: var(--muted); font-size: 0.85rem;">範例頁 · 2026-12-05</span>
+    </div>
+
+    <section class="hero">
+      <span class="badge">✨ 系統示範</span>
+      <h1>歡迎來到您的共用互動網頁總站</h1>
+      <p>這個網站已與您的 Antigravity <code>/網頁</code> 指令整合。日後只要丟入文章、教材、逐字稿或網址，系統就會自動產出獨立互動頁、更新首頁卡片牆並推送上線。</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab1">1. 工作流架構</button>
+      <button class="tab-btn" data-tab="tab2">2. 摺疊解析範例</button>
+      <button class="tab-btn" data-tab="tab3">3. 隨堂互動小測驗</button>
+    </div>
+
+    <section class="panel active" id="tab1">
+      <h2>📁 單一網站多頁整合架構</h2>
+      <p style="color: var(--muted); margin-top: 8px;">
+        每個新作品都會獨立存放在 <code>pages/&lt;英文slug&gt;/index.html</code>，完全隔離樣式與腳本；同時自動更新根目錄 <code>pages.json</code>，讓首頁卡片牆即時出現最新作品，並支援搜尋與分類篩選。
+      </p>
+    </section>
+
+    <section class="panel" id="tab2">
+      <h2>💡 摺疊式重點解析（適合教學與讀書筆記）</h2>
+      <details>
+        <summary>為什麼要用單一 Repository 整合所有互動網頁？</summary>
+        <p>所有作品共用同一個 GitHub Pages 網域，不用每個主題都重設一個倉庫，分享給學生或同事只要給一個總入口網址即可。</p>
+      </details>
+      <details>
+        <summary>以後要怎麼新增下一個互動網頁？</summary>
+        <p>直接在對話輸入 <code>/網頁 [貼上文章、筆記或網址]</code>，AI 就會自動建立新分頁、更新 <code>pages.json</code> 並 <code>git push</code> 上線。</p>
+      </details>
+    </section>
+
+    <section class="panel" id="tab3">
+      <h2>🎯 互動測驗元件示範</h2>
+      <p style="color: var(--muted); margin-top: 6px;">請問未來新增互動網頁時，應該使用哪一個快速指令？</p>
+      <button class="quiz-opt" data-ok="false">A. /同步</button>
+      <button class="quiz-opt" data-ok="true">B. /網頁</button>
+      <button class="quiz-opt" data-ok="false">C. /整理</button>
+      <div id="quizFeedback"></div>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".quiz-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ok = btn.dataset.ok === "true";
+        document.querySelectorAll(".quiz-opt").forEach((b) => b.classList.remove("correct", "wrong"));
+        btn.classList.add(ok ? "correct" : "wrong");
+        const fb = document.getElementById("quizFeedback");
+        fb.style.color = ok ? "#10b981" : "#f43f5e";
+        fb.textContent = ok
+          ? "✅ 答對了！輸入 /網頁 加上素材即可自動製作並發佈到本總站。"
+          : "❌ 再試一次！提示：專用來產出互動網頁並推送 GitHub 的指令。";
+      });
+    });
+  </script>
+</body>
+</html>

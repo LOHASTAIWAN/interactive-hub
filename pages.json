@@ -1,0 +1,18 @@
+{
+  "siteTitle": "互動網頁總站",
+  "siteSubtitle": "整合教學、科普、筆記與專題的生動互動網頁收藏庫",
+  "updatedAt": "2026-12-05",
+  "pages": [
+    {
+      "slug": "welcome-demo",
+      "title": "互動網頁總站使用指南（範例頁）",
+      "category": "系統示範",
+      "tags": ["教學", "互動範例", "GitHub Pages"],
+      "summary": "示範總站的互動元件能力：分頁切換、摺疊解析、即時互動測驗與動態視覺回饋。未來每次使用 /網頁 都會自動新增一張卡片到這裡。",
+      "date": "2026-12-05",
+      "path": "pages/welcome-demo/index.html",
+      "icon": "✨",
+      "accent": "#6366f1"
+    }
+  ]
+}
