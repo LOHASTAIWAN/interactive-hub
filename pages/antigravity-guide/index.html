@@ -72,6 +72,47 @@
       font-family: "JetBrains Mono", Consolas, monospace;
     }
 
+    /* Pinned Top-Right Floating Home Icon */
+    .floating-home {
+      position: fixed;
+      top: 10px;
+      right: 16px;
+      z-index: 999;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.42), 0 0 0 2px rgba(255, 255, 255, 0.18);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .floating-home:hover {
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.55), 0 0 0 3px rgba(56, 189, 248, 0.4);
+    }
+    .floating-home svg { width: 20px; height: 20px; }
+    .floating-home-tip {
+      position: absolute;
+      right: 52px;
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .floating-home:hover .floating-home-tip { opacity: 1; transform: translateY(-50%) translateX(0); }
+
     /* Sticky Glass Topbar */
     .topbar {
       position: sticky;
@@ -86,7 +127,7 @@
     .topbar-inner {
       max-width: 1220px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 12px 72px 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1122,6 +1163,13 @@
   </style>
 </head>
 <body>
+  <a class="floating-home" href="../../index.html" aria-label="返回互動網頁總站（主頁）" title="返回互動網頁總站（主頁）">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10.5L12 3l9 7.5"></path>
+      <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"></path>
+    </svg>
+    <span class="floating-home-tip">🏠 返回互動網頁總站</span>
+  </a>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">

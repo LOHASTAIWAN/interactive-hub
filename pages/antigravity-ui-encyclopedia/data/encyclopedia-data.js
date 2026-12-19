@@ -10,15 +10,15 @@ window.AGY_ENCYCLOPEDIA = {
                  "releasesContentHash":  "sha256:4c6e93c23859eb7c1c0c0b97b168fccebb729faf7dd9e1e96ba681e9f48042be"
              },
     "tourOrder":  [
-                      "new-chat",
                       "layout-switch",
-                      "projects",
+                      "new-chat",
                       "runtime-switch",
-                      "model-picker",
+                      "projects",
+                      "attach-btn",
                       "slash-btn",
-                      "at-btn",
-                      "perm-pill",
-                      "overview-panel",
+                      "model-picker",
+                      "voice-btn",
+                      "artifact-card",
                       "browser-tab",
                       "plugins-nav",
                       "settings-nav"
@@ -724,5 +724,56 @@ window.AGY_ENCYCLOPEDIA = {
                         "title":  "🐝 免費版也能用 `/swarm` 叫整個 AI 團隊幫你分工",
                         "desc":  "要做大型專題或多頁網站時，直接打 `/swarm`，派多位作者平行施工＋一位驗證者自動開瀏覽器幫你抓錯，一次到位！"
                     }
-                ]
+                ],
+    "painScenarios":  [
+                          {
+                              "label":  "怕 AI 做歪白忙一場",
+                              "icon":  "😰",
+                              "hint":  "叫它先給 3 個方案讓你選，確認好再動手！",
+                              "id":  "sc-no-mistake",
+                              "target":  "slash-btn"
+                          },
+                          {
+                              "label":  "兩台電腦同步 Google Drive",
+                              "icon":  "🔄",
+                              "hint":  "切到「☁️ 在雲端跑」掛載 Drive，兩地零同步煩惱！",
+                              "id":  "sc-sync-drive",
+                              "target":  "runtime-switch"
+                          },
+                          {
+                              "label":  "畫面哪裡想微調",
+                              "icon":  "📸",
+                              "hint":  "點網頁區塊按 Add to Chat，或截圖直接 Ctrl+V 貼上！",
+                              "id":  "sc-fix-ui",
+                              "target":  "browser-tab"
+                          },
+                          {
+                              "label":  "想叫它定時自動做事",
+                              "icon":  "⏰",
+                              "hint":  "設定鬧鐘排程，就算關電腦也能準時幫你完工！",
+                              "id":  "sc-auto-schedule",
+                              "target":  "auto-card"
+                          },
+                          {
+                              "label":  "讓它永遠記住我的風格",
+                              "icon":  "🧠",
+                              "hint":  "調到滿意就說「幫我記下來」，以後不用再重講！",
+                              "id":  "sc-remember-me",
+                              "target":  "plugins-skills"
+                          },
+                          {
+                              "label":  "懶得打字想直接用講的",
+                              "icon":  "🎤",
+                              "hint":  "按 Ctrl+M 直接口述需求，比打字快三倍！",
+                              "id":  "sc-voice",
+                              "target":  "voice-btn"
+                          },
+                          {
+                              "label":  "按鈕太多太複雜想變清爽",
+                              "icon":  "🧸",
+                              "hint":  "一鍵切到「輕鬆模式 (Knowledge Work)」，隱藏工程名詞！",
+                              "id":  "sc-too-complex",
+                              "target":  "layout-switch"
+                          }
+                      ]
 };
