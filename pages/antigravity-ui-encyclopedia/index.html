@@ -3,1238 +3,886 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>輕鬆駕馭 Antigravity｜擬真介面點哪學哪 × 全方位白話百科</title>
+  <title>輕鬆用懂 Antigravity｜極簡擬真操作指南</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #080d1a;
-      --bg-soft: #10182d;
-      --surface: rgba(17, 25, 48, 0.88);
-      --surface-solid: #121b34;
-      --border: rgba(148, 163, 184, 0.17);
-      --border-strong: rgba(148, 163, 184, 0.32);
-      --text: #f1f5f9;
-      --text-2: #cbd5e1;
-      --muted: #94a3b8;
-      --primary: #6366f1;
-      --cyan: #06b6d4;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --purple: #a855f7;
-      --app-bg: #0c111e;
-      --app-side: #090d17;
-      --app-panel: #101627;
-      --app-border: rgba(148, 163, 184, 0.16);
-      --shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
-    }
-
-    [data-theme="light"] {
-      --bg: #f2f6fc;
-      --bg-soft: #e6eef9;
-      --surface: rgba(255, 255, 255, 0.95);
-      --surface-solid: #ffffff;
-      --border: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(15, 23, 42, 0.22);
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
       --text: #0f172a;
-      --text-2: #334155;
+      --text-2: #475569;
       --muted: #64748b;
-      --primary: #4f46e5;
-      --cyan: #0891b2;
-      --emerald: #059669;
-      --amber: #d97706;
-      --purple: #7c3aed;
-      --shadow: 0 16px 38px rgba(15, 23, 42, 0.09);
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #93c5fd;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 36px rgba(15, 23, 42, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(ellipse 75% 42% at 12% 0%, rgba(99, 102, 241, 0.18), transparent 60%),
-        radial-gradient(ellipse 60% 38% at 88% 8%, rgba(16, 185, 129, 0.14), transparent 55%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
+      line-height: 1.75;
       min-height: 100vh;
-      line-height: 1.65;
-      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    code { font-family: "JetBrains Mono", Consolas, monospace; }
 
-    /* ========================================
-       PINNED TOP-RIGHT FLOATING HOME ICON
-       ======================================== */
+    /* 釘在右上方的主頁懸浮小圖示（全頁唯一懸浮元素） */
     .floating-home {
       position: fixed;
-      top: 10px;
-      right: 16px;
+      top: 18px;
+      right: 20px;
       z-index: 999;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--cyan));
-      color: #ffffff;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
       display: grid;
       place-items: center;
       text-decoration: none;
-      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.42), 0 0 0 2px rgba(255, 255, 255, 0.18);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1);
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
     .floating-home:hover {
-      transform: translateY(-2px) scale(1.06);
-      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.55), 0 0 0 3px rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent);
     }
     .floating-home svg { width: 20px; height: 20px; }
     .floating-home-tip {
       position: absolute;
-      right: 52px;
+      right: 54px;
       top: 50%;
-      transform: translateY(-50%) translateX(6px);
+      transform: translateY(-50%);
       background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      padding: 5px 11px;
-      border-radius: 10px;
+      color: #ffffff;
       font-size: 0.78rem;
-      font-weight: 800;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
       white-space: nowrap;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+      transition: opacity 0.18s ease;
     }
-    .floating-home:hover .floating-home-tip {
-      opacity: 1;
-      transform: translateY(-50%) translateX(0);
+    .floating-home:hover .floating-home-tip { opacity: 1; }
+
+    /* 主容器：寬敞留白 */
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
     }
 
-    /* Top Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      background: color-mix(in srgb, var(--bg) 84%, transparent);
-      border-bottom: 1px solid var(--border);
+    /* 極簡標頭 */
+    .header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 30px;
+      padding: 0 36px; /* 避開右上懸浮主頁鈕 */
     }
-    .topbar-inner {
-      max-width: 1460px;
-      margin: 0 auto;
-      padding: 10px 74px 10px 18px; /* 預留右上懸浮主頁圖示空間，絕不重疊 */
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .site-brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .header h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.25rem);
       font-weight: 900;
-      font-size: 0.96rem;
-      white-space: nowrap;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 8px;
     }
-    .site-brand span {
-      background: linear-gradient(110deg, #34d399, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .header p {
+      font-size: 1rem;
+      color: var(--text-2);
     }
-    .mode-tabs {
-      display: flex;
-      gap: 4px;
-      background: var(--surface);
+
+    /* 只有 3 顆乾淨分頁 */
+    .tabs {
+      display: inline-flex;
+      background: var(--soft);
       padding: 4px;
-      border-radius: 999px;
+      border-radius: 14px;
       border: 1px solid var(--border);
+      margin-top: 22px;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
-    .mode-tab {
+    .tab-btn {
       border: none;
       background: transparent;
-      color: var(--muted);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-    .mode-tab.active {
-      background: linear-gradient(120deg, var(--primary), var(--cyan));
-      color: #ffffff;
-    }
-    .top-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .pill-btn {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
-    .pill-btn:hover { border-color: var(--cyan); }
-    .pill-btn.on { background: rgba(6, 182, 212, 0.16); border-color: var(--cyan); color: var(--cyan); }
-    .pill-btn.tour {
-      background: linear-gradient(120deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.22));
-      border-color: rgba(16, 185, 129, 0.52);
-    }
-
-    /* Main Shell */
-    .shell {
-      max-width: 1460px;
-      margin: 0 auto;
-      padding: 16px 18px 64px;
-    }
-
-    /* Pain-Point Quick Bar */
-    .mission-card {
-      padding: 16px 20px;
-      border-radius: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-    .mission-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .mission-head h1 {
-      font-size: clamp(1.14rem, 2.1vw, 1.44rem);
-      font-weight: 900;
-    }
-    .mission-head p { font-size: 0.86rem; color: var(--muted); }
-    .progress-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .mini-bar {
-      width: 104px;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.2);
-      overflow: hidden;
-    }
-    .mini-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--emerald), var(--cyan));
-      transition: width 0.4s ease;
-    }
-
-    .pain-bar {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-    }
-    .pain-label {
-      font-size: 0.8rem;
-      font-weight: 900;
-      color: var(--emerald);
-      margin-right: 4px;
-      white-space: nowrap;
-    }
-    .pain-chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
       color: var(--text-2);
+      padding: 9px 18px;
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
-    .pain-chip:hover {
-      border-color: var(--cyan);
-      color: var(--text);
-      transform: translateY(-1px);
-    }
-    .pain-chip.active {
-      background: linear-gradient(120deg, rgba(16, 185, 129, 0.24), rgba(6, 182, 212, 0.24));
-      border-color: var(--emerald);
-      color: var(--text);
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
     }
 
-    .view-pane { display: none; }
-    .view-pane.active { display: block; }
+    .pane { display: none; }
+    .pane.active { display: block; }
 
-    /* STUDIO SPLIT GRID */
-    .studio-grid {
+    /* ========================================
+       TAB 1: 乾淨大器的 8 區擬真介面 + 白話解說卡
+       ======================================== */
+    .stage {
       display: grid;
-      grid-template-columns: minmax(0, 1.58fr) 400px;
-      gap: 18px;
+      grid-template-columns: minmax(0, 1.38fr) 380px;
+      gap: 24px;
       align-items: start;
     }
-    @media (max-width: 1160px) { .studio-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 980px) {
+      .stage { grid-template-columns: 1fr; }
+    }
 
-    /* REALISTIC ANTIGRAVITY APP WINDOW */
-    .app-window {
-      background: var(--app-bg);
-      color: #e2e8f0;
-      border-radius: 20px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      box-shadow: var(--shadow), 0 0 0 1px rgba(16, 185, 129, 0.14);
+    /* 擬真 Antigravity 視窗（乾淨淺色現代桌面軟體，無任何雜亂紅藍點） */
+    .mock-window {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-md);
       overflow: hidden;
-      position: relative;
-      user-select: none;
     }
-
-    [data-hs] {
-      position: relative;
-      cursor: pointer;
-      transition: box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-    [data-hs]:hover { box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, 0.75); }
-    .show-beacons [data-hs]::after {
-      content: "";
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.26);
-      pointer-events: none;
-      animation: beacon 2.4s infinite;
-      z-index: 6;
-    }
-    .show-beacons [data-hs].hs-visited::after {
-      background: #10b981;
-      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
-      animation: none;
-    }
-    [data-hs].hs-active {
-      box-shadow: 0 0 0 2px #34d399, 0 0 22px rgba(52, 211, 153, 0.45) !important;
-      z-index: 12;
-    }
-    @keyframes beacon {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.55; }
-    }
-
-    .app-titlebar {
-      min-height: 46px;
-      padding: 6px 12px;
-      background: #080c15;
-      border-bottom: 1px solid var(--app-border);
+    .mock-topbar {
+      height: 46px;
+      padding: 0 18px;
+      background: #fafbfc;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
     }
-    .win-dots { display: flex; align-items: center; gap: 6px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; }
-    .dot.r { background: #ef4444; }
-    .dot.y { background: #f59e0b; }
-    .dot.g { background: #22c55e; }
-    .app-logo {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #cbd5e1;
-      margin-left: 5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .app-search-bar {
-      flex: 1 1 170px;
-      max-width: 260px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: #131b2e;
-      border: 1px solid var(--app-border);
-      color: #94a3b8;
-      font-size: 0.75rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .kbd {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.67rem;
-      padding: 1px 5px;
-      border-radius: 5px;
-      background: rgba(148, 163, 184, 0.16);
-      color: #cbd5e1;
-      white-space: nowrap;
-    }
-    .layout-switch-wrap {
-      display: inline-flex;
-      background: #131b2e;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      border-radius: 9px;
-      padding: 2px;
-      gap: 2px;
-    }
-    .layout-opt {
-      border: none;
-      background: transparent;
-      color: #94a3b8;
-      padding: 4px 8px;
-      border-radius: 7px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      cursor: pointer;
-      font-family: inherit;
-      white-space: nowrap;
-    }
-    .layout-opt.active { background: #10b981; color: #022c22; }
-    .layout-opt.se.active { background: #4f46e5; color: #ffffff; }
-    .win-tools { display: flex; align-items: center; gap: 5px; }
-    .win-icon-btn {
-      padding: 4px 8px;
-      border-radius: 7px;
-      background: #131b2e;
-      border: 1px solid var(--app-border);
-      color: #cbd5e1;
-      font-size: 0.73rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    .mock-dots { display: flex; gap: 7px; align-items: center; }
+    .mock-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .mock-title { font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+    .mock-hint { font-size: 0.78rem; color: var(--accent); font-weight: 700; }
 
-    .app-body {
+    /* 模擬視窗三欄：寬敞留白、只有 8 個清楚大區 */
+    .mock-body {
       display: grid;
-      grid-template-columns: 196px minmax(0, 1fr) 232px;
-      min-height: 600px;
+      grid-template-columns: 176px minmax(0, 1fr) 186px;
+      min-height: 490px;
     }
-    @media (max-width: 860px) { .app-body { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .mock-body { grid-template-columns: 1fr; min-height: auto; }
+    }
 
-    .app-sidebar {
-      background: var(--app-side);
-      border-right: 1px solid var(--app-border);
-      padding: 10px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    /* 可點擊大區塊：平時乾乾淨淨，滑過亮柔藍框，選中亮清楚實線 */
+    .spot {
+      position: relative;
+      cursor: pointer;
+      border-radius: 14px;
+      border: 1.5px solid transparent;
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .sb-new {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: linear-gradient(120deg, rgba(16, 185, 129, 0.25), rgba(6, 182, 212, 0.24));
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 4px;
+    .spot:hover {
+      background: #f8fbff;
+      border-color: var(--accent-border);
     }
-    .sub-en {
-      display: block;
-      font-size: 0.63rem;
-      font-weight: 500;
-      color: #94a3b8;
-      line-height: 1.2;
+    .spot.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
-    .sb-section-label {
-      font-size: 0.67rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: #64748b;
-      padding: 8px 8px 2px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .sb-projects-box {
-      border-radius: 10px;
-      padding: 4px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(148, 163, 184, 0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .sb-proj {
-      padding: 6px 8px;
-      border-radius: 7px;
-      font-size: 0.75rem;
-      color: #cbd5e1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 4px;
-    }
-    .sb-proj.active-chat {
-      background: rgba(99, 102, 241, 0.18);
-      color: #ffffff;
-      font-weight: 700;
-    }
-    .mini-tag {
-      font-size: 0.64rem;
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: rgba(6, 182, 212, 0.2);
-      color: #38bdf8;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .sb-nav-item {
-      padding: 7px 10px;
-      border-radius: 9px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #cbd5e1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .sb-nav-item:hover, .sb-nav-item.nav-selected {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-    }
-    .sb-spacer { flex: 1; }
-    .sb-account {
-      margin-top: 6px;
-      padding: 9px;
-      border-radius: 11px;
-      background: #121a2d;
-      border: 1px solid var(--app-border);
+    .spot-num {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--soft);
+      color: var(--muted);
       font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
     }
-    .sb-account-row { display: flex; align-items: center; gap: 7px; font-weight: 700; color: #f1f5f9; }
-    .avatar {
-      width: 24px; height: 24px; border-radius: 50%;
-      background: linear-gradient(135deg, #10b981, #06b6d4);
-      display: grid; place-items: center; font-size: 0.72rem; font-weight: 900; color: #022c22; flex-shrink: 0;
+    .spot.active .spot-num {
+      background: var(--accent);
+      color: #ffffff;
     }
 
-    /* Center Pane */
-    .app-center { display: flex; flex-direction: column; background: var(--app-bg); min-width: 0; position: relative; }
-    .center-subview { display: none; flex-direction: column; flex: 1; }
-    .center-subview.active { display: flex; }
-
-    .chat-header {
-      padding: 9px 14px;
-      border-bottom: 1px solid var(--app-border);
+    /* 左側欄（3 區） */
+    .mock-left {
+      background: #fafbfc;
+      border-right: 1px solid var(--border);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .left-item {
+      padding: 11px 12px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: rgba(15, 23, 42, 0.45);
+      gap: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
     }
-    .chat-title { font-size: 0.84rem; font-weight: 800; color: #f8fafc; }
-    .worktree-pill {
-      padding: 3px 9px; border-radius: 7px;
-      background: rgba(99, 102, 241, 0.16); border: 1px solid rgba(99, 102, 241, 0.35);
-      color: #a5b4fc; font-size: 0.7rem; font-weight: 700;
+    .left-new {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
     }
-    .kw-badge {
-      padding: 2px 8px; border-radius: 999px;
-      background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #34d399; font-size: 0.69rem; font-weight: 800;
+    .left-sub {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
     }
+    .left-spacer { flex: 1; }
 
-    .chat-stream {
+    /* 中間對話區（4 區） */
+    .mock-mid {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #ffffff;
+    }
+    .chat-box {
       flex: 1;
       padding: 14px;
+      background: #fafbfc;
+      border: 1.5px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 12px;
-      overflow-y: auto;
     }
-    .msg-user {
+    .bubble-me {
       align-self: flex-end;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 16px 16px 4px 16px;
+      font-size: 0.86rem;
+      max-width: 88%;
+    }
+    .bubble-ai {
+      align-self: flex-start;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 16px 16px 16px 4px;
+      font-size: 0.86rem;
       max-width: 92%;
-      background: #1b2744;
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      border-radius: 14px 14px 4px 14px;
-      padding: 10px 13px;
-      font-size: 0.81rem;
-      color: #f1f5f9;
-    }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
-    .ctx-chip {
-      font-size: 0.7rem; padding: 2px 7px; border-radius: 6px;
-      background: rgba(56, 189, 248, 0.18); color: #7dd3fc; font-weight: 700;
     }
 
-    .msg-ai { display: flex; flex-direction: column; gap: 8px; font-size: 0.81rem; color: #cbd5e1; }
-    .step-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 5px 10px; border-radius: 9px;
-      background: #131c31; border: 1px solid var(--app-border);
-      font-size: 0.73rem; color: #94a3b8; width: fit-content;
-    }
-    .artifact-card {
-      background: #131c31;
-      border: 1px solid rgba(99, 102, 241, 0.4);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .auto-card {
-      background: linear-gradient(125deg, rgba(16, 185, 129, 0.13), rgba(6, 182, 212, 0.1));
-      border: 1px solid rgba(16, 185, 129, 0.36);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.75rem;
-    }
-    .mini-enable {
-      padding: 3px 9px; border-radius: 999px;
-      background: #10b981; color: #022c22; font-weight: 900; font-size: 0.7rem; white-space: nowrap;
-    }
-
-    /* Composer */
-    .composer-wrap {
-      padding: 10px 12px 12px;
-      border-top: 1px solid var(--app-border);
-      background: #0b101d;
-      position: relative;
-    }
-    .composer-box {
-      background: #131b2e;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 14px;
-      padding: 9px 10px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .composer-fake-input { font-size: 0.8rem; color: #94a3b8; padding: 2px 4px; }
-    .composer-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-    .c-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .c-btn {
-      padding: 4px 8px; border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      color: #e2e8f0; font-size: 0.72rem; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
-    }
-    .c-btn.runtime-cloud { background: rgba(6, 182, 212, 0.2); border-color: rgba(6, 182, 212, 0.52); color: #67e8f9; }
-    .c-btn.send { background: linear-gradient(120deg, #10b981, #06b6d4); border: none; color: #022c22; padding: 5px 11px; font-weight: 900; }
-    .quota-ring {
-      display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #34d399; font-size: 0.7rem; font-family: "JetBrains Mono", monospace; font-weight: 700;
-    }
-
-    .composer-popover {
-      display: none;
-      position: absolute; bottom: calc(100% + 4px); left: 12px; right: 12px;
-      background: #141e35; border: 1px solid rgba(52, 211, 153, 0.55);
-      border-radius: 12px; padding: 10px 12px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65); z-index: 25; font-size: 0.76rem;
-    }
-    .composer-popover.open { display: block; }
-    .pop-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; color: #34d399; font-weight: 800; }
-    .pop-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
-    .pop-item {
-      padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(148, 163, 184, 0.14); color: #e2e8f0; cursor: pointer;
-    }
-    .pop-item:hover { border-color: #34d399; }
-
-    .subview-pad { padding: 14px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .back-chat-bar {
-      padding: 8px 14px; border-bottom: 1px solid var(--app-border);
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(16, 185, 129, 0.1); font-size: 0.8rem; font-weight: 800;
-    }
-    .back-chat-btn {
-      padding: 3px 10px; border-radius: 7px; border: 1px solid rgba(148, 163, 184, 0.3);
-      background: #131b2e; color: #f8fafc; font-size: 0.73rem; cursor: pointer; font-family: inherit;
-    }
-    .sim-card {
-      background: #131c31; border: 1px solid var(--app-border);
-      border-radius: 12px; padding: 11px 13px; font-size: 0.78rem;
-    }
-    .sim-card h4 { font-size: 0.83rem; color: #f8fafc; margin-bottom: 5px; }
-    .sim-card p { color: #94a3b8; font-size: 0.75rem; }
-    .plugin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    @media (max-width: 600px) { .plugin-grid { grid-template-columns: 1fr; } }
-
-    /* Right Side Panel inside App */
-    .app-sidepanel { background: var(--app-panel); border-left: 1px solid var(--app-border); display: flex; flex-direction: column; }
-    .sp-tabs { display: flex; flex-wrap: wrap; gap: 3px; padding: 6px; border-bottom: 1px solid var(--app-border); background: #0c1220; }
-    .sp-tab {
-      padding: 4px 6px; border-radius: 7px; font-size: 0.7rem; font-weight: 700;
-      color: #94a3b8; background: transparent; border: 1px solid transparent; white-space: nowrap;
-    }
-    .sp-tab.sp-active { background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.45); color: #ffffff; }
-    .sp-content { padding: 10px; flex: 1; font-size: 0.76rem; display: flex; flex-direction: column; gap: 8px; }
-    .ov-row {
-      padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.04);
-      display: flex; justify-content: space-between; align-items: center; color: #cbd5e1; gap: 6px;
-    }
-    .diff-line { font-family: "JetBrains Mono", monospace; font-size: 0.69rem; padding: 2px 6px; border-radius: 4px; }
-    .diff-add { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
-    .diff-del { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
-
-    /* Knowledge Work (輕鬆極簡) hides dev-only clutter by default! */
-    .app-window.kw-mode .dev-only { display: none !important; }
-    .app-window:not(.kw-mode) .kw-only { display: none !important; }
-
-    /* RIGHT ENCYCLOPEDIA INSPECTOR */
-    .inspector {
-      position: sticky;
-      top: 72px;
-      background: var(--surface);
+    /* 底部輸入盒 */
+    .composer {
       border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(16px);
+      border-radius: 16px;
+      padding: 12px;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 10px;
     }
-    .insp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .tone-toggle {
-      display: inline-flex; background: var(--bg-soft); border: 1px solid var(--border);
-      border-radius: 999px; padding: 3px;
-    }
-    .tone-btn {
-      border: none; background: transparent; color: var(--muted);
-      padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; cursor: pointer; font-family: inherit;
-    }
-    .tone-btn.active { background: var(--emerald); color: #022c22; }
-    .tone-btn.pro-btn.active { background: var(--primary); color: #ffffff; }
-
-    .insp-badges { display: flex; flex-wrap: wrap; gap: 6px; }
-    .ibadge {
-      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-      background: rgba(6, 182, 212, 0.16); color: var(--cyan);
-    }
-    .ibadge.green { background: rgba(16, 185, 129, 0.16); color: var(--emerald); }
-    .ibadge.amber { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
-
-    .insp-title { font-size: 1.24rem; font-weight: 900; line-height: 1.3; }
-    .real-ui-tag {
-      margin-top: 4px;
-      font-size: 0.76rem;
+    .composer-placeholder {
+      font-size: 0.86rem;
       color: var(--muted);
+      padding: 2px 4px;
+    }
+    .composer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .ctrl-pill {
+      padding: 7px 11px;
+      background: var(--soft);
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--text);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
-    .real-ui-tag code {
-      background: var(--bg-soft);
-      padding: 1px 6px;
+
+    /* 右側成品區（1 區） */
+    .mock-right {
+      background: #fafbfc;
+      border-left: 1px solid var(--border);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+    .preview-box {
+      flex: 1;
+      padding: 14px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .preview-mock-line {
+      height: 10px;
       border-radius: 6px;
-      color: var(--cyan);
+      background: var(--soft);
+    }
+    .preview-mock-card {
+      margin-top: 4px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.78rem;
       font-weight: 700;
     }
 
-    .insp-summary {
-      padding: 14px 15px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(6, 182, 212, 0.1));
-      border-left: 4px solid var(--emerald);
-      font-size: 0.94rem;
+    /* 右側白話解說卡（乾淨、大字、3 秒讀懂） */
+    .guide-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .guide-step {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .guide-title {
+      font-size: 1.38rem;
+      font-weight: 900;
+      line-height: 1.32;
+      margin-top: 4px;
+    }
+    .guide-plain {
+      font-size: 1rem;
       color: var(--text);
-      font-weight: 600;
+      line-height: 1.75;
+    }
+    .example-box {
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 15px 16px;
+    }
+    .example-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .copy-btn {
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.18s ease;
+    }
+    .copy-btn:hover { opacity: 0.88; }
+    .example-text {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
       line-height: 1.65;
     }
-    .insp-bullets { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; color: var(--text-2); }
-    .insp-bullets li::marker { color: var(--emerald); }
+    .guide-tip {
+      font-size: 0.9rem;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 12px 14px;
+      border-radius: 12px;
+      line-height: 1.6;
+    }
+    details.more-detail {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    details.more-detail summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-2);
+      list-style: none;
+    }
+    details.more-detail summary::before { content: "▸ "; }
+    details.more-detail[open] summary::before { content: "▾ "; }
+    details.more-detail p { margin-top: 8px; line-height: 1.65; }
 
-    .insp-example {
-      background: #0b1120; color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 13px; padding: 11px 13px;
+    .guide-nav {
+      display: flex;
+      gap: 10px;
+      padding-top: 6px;
     }
-    .insp-ex-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: #94a3b8; margin-bottom: 6px; }
-    .copy-mini {
-      padding: 3px 10px; border-radius: 7px; border: 1px solid rgba(52, 211, 153, 0.45);
-      background: rgba(16, 185, 129, 0.2); color: #6ee7b7;
-      font-size: 0.72rem; font-weight: 800; cursor: pointer; font-family: inherit;
+    .nav-btn {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
     }
-    .copy-mini:hover { background: var(--emerald); color: #022c22; }
-    .insp-ex-code { font-size: 0.83rem; line-height: 1.55; color: #f8fafc; word-break: break-word; }
+    .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .nav-btn.primary:hover { opacity: 0.92; color: #ffffff; }
 
-    .insp-tip {
-      font-size: 0.83rem; padding: 10px 12px; border-radius: 12px;
-      background: rgba(99, 102, 241, 0.11); border: 1px solid rgba(99, 102, 241, 0.3); color: var(--text-2);
+    /* ========================================
+       TAB 2: 我想解決這件事（4 張超清楚生活情境卡）
+       ======================================== */
+    .solve-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
     }
+    @media (max-width: 820px) { .solve-grid { grid-template-columns: 1fr; } }
+    .solve-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .solve-icon { font-size: 1.8rem; line-height: 1; }
+    .solve-card h2 { font-size: 1.24rem; font-weight: 900; }
+    .solve-card p { font-size: 0.95rem; color: var(--text-2); }
+    .solve-steps {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+    .solve-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .link-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .link-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-    .insp-nav { display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
-    .nav-step-btn {
-      flex: 1; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--bg-soft); color: var(--text); font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    /* ========================================
+       TAB 3: 安靜的全文速查（想查再來搜，平常不打擾）
+       ======================================== */
+    .search-wrap {
+      max-width: 520px;
+      margin: 0 auto 26px;
     }
-    .nav-step-btn:hover { border-color: var(--cyan); }
-    .nav-step-btn.next { background: linear-gradient(120deg, var(--emerald), var(--cyan)); border: none; color: #022c22; }
+    .search-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+    }
+    .search-input:focus { border-color: var(--accent); }
 
-    /* TAB 2: DIRECTORY */
-    .dir-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .dir-search {
-      flex: 1 1 260px; max-width: 420px; padding: 11px 16px; border-radius: 13px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.92rem; font-family: inherit; outline: none;
+    .lookup-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
     }
-    .dir-search:focus { border-color: var(--cyan); }
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-    .dir-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow);
+    .lookup-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .dir-card h3 { font-size: 1.04rem; font-weight: 900; }
-    .dir-card p { font-size: 0.87rem; color: var(--text-2); flex: 1; }
-    .locate-btn {
-      padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.14); color: var(--emerald);
-      font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
-    }
-    .locate-btn:hover { background: var(--emerald); color: #022c22; }
-
-    /* TAB 3: SHORTCUTS & TIPS */
-    .sc-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
-    @media (max-width: 960px) { .sc-grid { grid-template-columns: 1fr; } }
-    .panel-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); }
-    .sc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    .sc-table th, .sc-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
-    .sc-table th { color: var(--muted); font-size: 0.78rem; }
-    .key-cap {
-      font-family: "JetBrains Mono", monospace; font-size: 0.78rem; font-weight: 700;
-      padding: 3px 8px; border-radius: 7px; background: var(--bg-soft); border: 1px solid var(--border-strong); white-space: nowrap;
-    }
-    .tip-card { padding: 14px 16px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--border); margin-bottom: 11px; }
-    .tip-card h4 { font-size: 0.95rem; font-weight: 800; margin-bottom: 4px; }
-    .tip-card p { font-size: 0.86rem; color: var(--text-2); }
+    .lookup-item h3 { font-size: 1.02rem; font-weight: 800; }
+    .lookup-en { font-size: 0.78rem; color: var(--muted); }
+    .lookup-item p { font-size: 0.9rem; color: var(--text-2); }
 
     .toast {
-      position: fixed; bottom: 22px; right: 22px; padding: 10px 16px; border-radius: 12px;
-      background: #0f172a; color: #f8fafc; border: 1px solid var(--emerald);
-      font-size: 0.85rem; font-weight: 700; z-index: 300;
-      opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.24s ease;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 999;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    footer { margin-top: 44px; text-align: center; color: var(--muted); font-size: 0.83rem; }
-    footer a { color: var(--cyan); text-decoration: none; }
+    footer {
+      margin-top: 56px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
-  <!-- 釘在右上方的主頁懸浮小圖示 -->
+  <!-- 固定釘在右上方的主頁懸浮小圖示 -->
   <a class="floating-home" href="../../index.html" aria-label="返回互動網頁總站（主頁）" title="返回互動網頁總站（主頁）">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M3 10.5L12 3l9 7.5"></path>
       <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"></path>
     </svg>
-    <span class="floating-home-tip">🏠 返回互動網頁總站</span>
+    <span class="floating-home-tip">返回主頁</span>
   </a>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="site-brand">🧸 <span>輕鬆駕馭 Antigravity｜白話擬真百科</span></div>
+  <div class="page">
+    <header class="header">
+      <h1>3 分鐘輕鬆用懂 Antigravity</h1>
+      <p>忘掉複雜名詞。點下面你想認識的地方，右邊立刻用一句人話教你用。</p>
 
-      <div class="mode-tabs" role="tablist">
-        <button type="button" class="mode-tab active" data-view="sim">🖥️ 點哪學哪（擬真介面）</button>
-        <button type="button" class="mode-tab" data-view="dir">📚 全功能白話搜尋 (30)</button>
-        <button type="button" class="mode-tab" data-view="tips">⌨️ 常用快捷鍵與心法</button>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="sim">① 點畫面學操作</button>
+        <button type="button" class="tab-btn" data-tab="solve">② 我想解決這件事</button>
+        <button type="button" class="tab-btn" data-tab="lookup">③ 全部功能速查</button>
       </div>
+    </header>
 
-      <div class="top-right">
-        <button type="button" class="pill-btn tour" id="startTourBtn">🎬 3 分鐘新手導覽</button>
-        <button type="button" class="pill-btn on" id="toggleBeaconsBtn">🔦 顯示可點光點</button>
-        <button type="button" class="pill-btn" id="themeBtn" aria-label="切換深淺色">🌙</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="shell">
-    <!-- MISSION & PAIN-POINT QUICK BAR -->
-    <section class="mission-card">
-      <div class="mission-head">
-        <div>
-          <h1>討厭複雜名詞？點你現在的困擾，或直接點下方擬真畫面！</h1>
-          <p id="versionStripText">預設已幫你開啟最清爽的「輕鬆極簡介面」——每個按鈕都標好白話中文與真實英文原名，一看就懂、一複製就能用！</p>
-        </div>
-        <div class="progress-pill">
-          <span>已解鎖 <strong id="exploredCount">1 / 30</strong></span>
-          <div class="mini-bar"><div class="mini-bar-fill" id="exploredFill"></div></div>
-        </div>
-      </div>
-
-      <div class="pain-bar" id="painBar">
-        <span class="pain-label">🎯 你現在想解決什麼？</span>
-        <!-- Populated from encyclopedia-data.json painScenarios -->
-      </div>
-    </section>
-
-    <!-- VIEW 1: REALISTIC SIMULATOR (DEFAULT: KNOWLEDGE WORK / 輕鬆極簡!) -->
-    <section class="view-pane active" id="view-sim">
-      <div class="studio-grid">
-        <div class="app-window show-beacons kw-mode" id="appWindow">
-          <!-- Title Bar -->
-          <div class="app-titlebar">
-            <div class="win-dots">
-              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-              <span class="app-logo">✦ Antigravity <span style="opacity:.6;font-weight:600" id="simVerBadge">v2.42.0</span></span>
+    <!-- TAB 1: 極簡 8 區擬真介面 + 白話卡片 -->
+    <section class="pane active" id="pane-sim">
+      <div class="stage">
+        <div class="mock-window">
+          <div class="mock-topbar">
+            <div class="mock-dots">
+              <i style="background:#fca5a5;"></i>
+              <i style="background:#fcd34d;"></i>
+              <i style="background:#86efac;"></i>
+              <span class="mock-title" style="margin-left:8px;">Antigravity</span>
             </div>
-
-            <div class="app-search-bar" data-hs="cmd-palette" title="搜尋歷史對話、檔案或設定">
-              <span>🔍 找過去的對話或檔案...</span>
-              <span class="kbd">Ctrl+K</span>
-            </div>
-
-            <div class="layout-switch-wrap" data-hs="layout-switch" title="切換「輕鬆極簡」與「工程進階」介面">
-              <button type="button" class="layout-opt active" id="btnLayoutKW">🧸 輕鬆極簡</button>
-              <button type="button" class="layout-opt se" id="btnLayoutSE">🔧 工程進階</button>
-            </div>
-
-            <div class="win-tools">
-              <div class="win-icon-btn" data-hs="split-view">⊞ 並排看兩件事</div>
-              <div class="win-icon-btn" data-hs="overview-panel">☰ 成果盒</div>
-            </div>
+            <span class="mock-hint">👆 點下面任一區塊看說明</span>
           </div>
 
-          <!-- 3-Column Body -->
-          <div class="app-body">
-            <!-- Sidebar -->
-            <aside class="app-sidebar">
-              <div class="sb-new" data-hs="new-chat">
+          <div class="mock-body">
+            <!-- 左欄：只留 3 個大按鈕 -->
+            <div class="mock-left">
+              <div class="spot left-item left-new active" data-spot="0">
+                <span class="spot-num">1</span>
                 <div>
-                  <span>＋ 開新任務</span>
-                  <span class="sub-en">New Conversation</span>
-                </div>
-                <span class="kbd">Ctrl+N</span>
-              </div>
-
-              <div class="sb-section-label">
-                <span>📁 我的專案夾 (Projects)</span>
-                <span>＋</span>
-              </div>
-              <div class="sb-projects-box" data-hs="projects">
-                <div class="sb-proj">
-                  <span>💻 本機備課夾</span>
-                  <span class="mini-tag" style="background:rgba(16,185,129,0.2);color:#34d399;">本機</span>
-                </div>
-                <div class="sb-proj active-chat">
-                  <span>💬 做國中數學互動頁</span>
-                </div>
-                <div class="sb-proj">
-                  <span>☁️ 教學 Drive</span>
-                  <span class="mini-tag">雲端</span>
+                  <div>開新對話</div>
+                  <span class="left-sub">換新主題就按這</span>
                 </div>
               </div>
 
-              <div class="sb-section-label"><span>常用工具箱</span></div>
-              <div class="sb-nav-item" id="navAutomations" data-hs="automations-nav">
-                <div><span>⏰ 定時自動做</span><span class="sub-en">Automations</span></div>
-                <span class="mini-tag">2</span>
-              </div>
-              <div class="sb-nav-item" id="navPlugins" data-hs="plugins-nav">
-                <div><span>🧩 外掛與習慣</span><span class="sub-en">Plugins &amp; Skills</span></div>
-                <span class="mini-tag">商店</span>
-              </div>
-              <div class="sb-nav-item" id="navSettings" data-hs="settings-nav">
-                <div><span>⚙️ 偏好設定</span><span class="sub-en">Settings</span></div>
-                <span class="kbd">Ctrl+,</span>
-              </div>
-
-              <div class="sb-spacer"></div>
-
-              <div class="sb-account" data-hs="account-bar">
-                <div class="sb-account-row">
-                  <span class="avatar">L</span>
-                  <div style="min-width:0;">
-                    <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">lohas007@gmail.com</div>
-                    <div style="font-size:0.65rem;color:#34d399;">● 帳號額度正常（自動刷新）</div>
-                  </div>
-                </div>
-              </div>
-            </aside>
-
-            <!-- Center Pane -->
-            <div class="app-center">
-              <!-- SUBVIEW A: CHAT -->
-              <div class="center-subview active" id="sub-chat">
-                <div class="chat-header">
-                  <span class="chat-title">💬 做國中數學互動頁</span>
-                  <span class="kw-badge kw-only">🧸 輕鬆極簡介面中</span>
-                  <div class="worktree-pill dev-only" data-hs="worktree-btn">🌿 直接改本機 Local ▾</div>
-                </div>
-
-                <div class="chat-stream">
-                  <div class="msg-user" data-hs="msg-mention">
-                    <div class="chip-row">
-                      <span class="ctx-chip">@教學大綱.docx</span>
-                      <span class="ctx-chip">🖼️ 手繪草圖.png</span>
-                    </div>
-                    請看這份大綱和草圖，先給我 3 個簡單的設計方向讓我選，我說 OK 你再動手做！
-                  </div>
-
-                  <div class="msg-ai">
-                    <div class="step-pill" data-hs="step-pill">
-                      <span>⚡ 助理已看完你的大綱與圖片（點看明細 ▾）</span>
-                    </div>
-
-                    <div style="font-size:0.8rem;line-height:1.58;">
-                      沒問題！我已經幫你整理成清楚好讀的規劃卡片，點開看一下覺得 OK 就按確認開工：
-                    </div>
-
-                    <div class="artifact-card" data-hs="artifact-card">
-                      <div>
-                        <div style="font-weight:800;color:#f8fafc;">📄 網站設計規劃書（成品卡）</div>
-                        <div style="font-size:0.71rem;color:#94a3b8;">原名 Artifact · 點一下在右邊舒服閱讀與留言</div>
-                      </div>
-                      <span class="mini-tag" style="background:#4f46e5;color:#fff;padding:3px 8px;">點開看 ↗</span>
-                    </div>
-
-                    <div class="auto-card" data-hs="auto-card">
-                      <div>
-                        <div style="font-weight:800;color:#f8fafc;">⏰ 每週一 09:00 · 自動幫我檢查新版</div>
-                        <div style="font-size:0.69rem;color:#94a3b8;">台北時間 · 就算關電腦也會準時完成</div>
-                      </div>
-                      <span class="mini-enable">一鍵啟用</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Composer -->
-                <div class="composer-wrap">
-                  <div class="composer-popover" id="composerPopover">
-                    <div class="pop-head">
-                      <span id="popTitle">選單預覽</span>
-                      <button type="button" id="closePopBtn" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-weight:800;">✕</button>
-                    </div>
-                    <div class="pop-items" id="popItems"></div>
-                  </div>
-
-                  <div class="composer-box">
-                    <div class="composer-fake-input">直接像跟朋友講話一樣打字就好，或點下方按鈕使用小幫手...</div>
-                    <div class="composer-row">
-                      <div class="c-group">
-                        <div class="c-btn" data-hs="slash-btn" id="btnSlash">/ 快捷絕招</div>
-                        <div class="c-btn" data-hs="at-btn">@ 指定檔案</div>
-                        <div class="c-btn" data-hs="attach-btn">📎 丟圖/檔案</div>
-                      </div>
-                      <div class="c-group">
-                        <div class="quota-ring" data-hs="quota-ring">◔ 腦容量 42%</div>
-                        <div class="c-btn" data-hs="voice-btn">🎤 用講的</div>
-                        <div class="c-btn send" data-hs="new-chat">送出 ➤</div>
-                      </div>
-                    </div>
-                    <div class="composer-row" style="padding-top:4px;border-top:1px solid rgba(148,163,184,0.12);">
-                      <div class="c-group">
-                        <div class="c-btn" data-hs="runtime-switch" id="btnRuntime">💻 在這台電腦 ▾</div>
-                        <div class="c-btn" data-hs="model-picker" id="btnModel">✨ 聰明大腦 (自動搭檔) ▾</div>
-                      </div>
-                      <div class="c-btn" data-hs="perm-pill" id="btnPerm">🛡️ 安全把關 ▾</div>
-                    </div>
-                  </div>
+              <div class="spot left-item" data-spot="1">
+                <span class="spot-num">2</span>
+                <div>
+                  <div>我的資料夾</div>
+                  <span class="left-sub">本機 / Google Drive</span>
                 </div>
               </div>
 
-              <!-- SUBVIEW B: AUTOMATIONS -->
-              <div class="center-subview" id="sub-automations">
-                <div class="back-chat-bar">
-                  <span>⏰ 定時自動做（Automations）</span>
-                  <button type="button" class="back-chat-btn" data-back-chat>← 回聊天畫面</button>
+              <div class="left-spacer"></div>
+
+              <div class="spot left-item" data-spot="2">
+                <span class="spot-num">3</span>
+                <div>
+                  <div>外掛與設定</div>
+                  <span class="left-sub">接 Drive、變極簡</span>
                 </div>
-                <div class="subview-pad">
-                  <div class="sim-card" data-hs="auto-card">
-                    <h4>⏰ 每週一 09:00 · 幫我檢查 Antigravity 官方新版</h4>
-                    <p>執行位置：☁️ 雲端（關電腦也會準時跑）｜台北時間</p>
-                  </div>
-                  <div class="sim-card" data-hs="automations-nav">
-                    <h4>📧 每天 08:30 · 幫我讀完 Gmail 重點並整理成今日待辦</h4>
-                    <p>執行位置：💻 這台電腦｜可隨時一鍵暫停或立刻試跑</p>
-                  </div>
+              </div>
+            </div>
+
+            <!-- 中欄：對話區 + 3 個底部核心控制 -->
+            <div class="mock-mid">
+              <div class="spot chat-box" data-spot="3">
+                <div style="display:flex;align-items:center;gap:7px;font-size:0.78rem;font-weight:700;color:var(--muted);">
+                  <span class="spot-num">4</span> 聊天與確認區（把圖片、檔案直接拖進來）
+                </div>
+                <div class="bubble-me">
+                  請把這份資料整理成國中生看得懂的重點，先給我 3 個方向讓我選！
+                </div>
+                <div class="bubble-ai">
+                  沒問題！我整理好三個方向了，點右邊預覽看一下，你喜歡哪一個我就照著做。
                 </div>
               </div>
 
-              <!-- SUBVIEW C: PLUGINS -->
-              <div class="center-subview" id="sub-plugins">
-                <div class="back-chat-bar">
-                  <span>🧩 外掛商店與個人習慣（Plugins）</span>
-                  <button type="button" class="back-chat-btn" data-back-chat>← 回聊天畫面</button>
-                </div>
-                <div class="subview-pad">
-                  <div class="sim-card" data-hs="plugins-nav">
-                    <h4>🛒 像手機 App Store 一樣把常用工具接上來</h4>
-                    <div class="plugin-grid" style="margin-top:8px;">
-                      <div class="ov-row"><span>📁 Google Drive</span><span class="mini-tag">已接上</span></div>
-                      <div class="ov-row"><span>✉️ Gmail</span><span class="mini-tag">已接上</span></div>
-                      <div class="ov-row"><span>🎨 Canva</span><span class="mini-tag">已接上</span></div>
-                      <div class="ov-row"><span>📝 Notion</span><span class="mini-tag">＋ 加入</span></div>
-                    </div>
+              <div class="composer">
+                <div class="composer-placeholder">直接像跟助理說話一樣打字就好...</div>
+                <div class="composer-controls">
+                  <div class="spot ctrl-pill" data-spot="4" id="simRuntimeBtn">
+                    <span class="spot-num">5</span> 💻 這台電腦 ⇄ ☁️ 雲端
                   </div>
-                  <div class="sim-card" data-hs="plugins-skills">
-                    <h4>🧠 你的個人習慣與專屬技能（Rules &amp; Skills）</h4>
-                    <p>記住你喜歡的繁中口氣、教學簡報模板與互動網頁風格，以後不用每次重講！</p>
-                    <p class="dev-only" style="margin-top:6px;color:#38bdf8;">🔧 工程模式展開：可管理自訂 MCP 伺服器與原始規則檔</p>
+                  <div class="spot ctrl-pill" data-spot="5">
+                    <span class="spot-num">6</span> 🧠 選 AI 大腦
                   </div>
-                </div>
-              </div>
-
-              <!-- SUBVIEW D: SETTINGS -->
-              <div class="center-subview" id="sub-settings">
-                <div class="back-chat-bar">
-                  <span>⚙️ 偏好設定（Settings · 最新三區塊）</span>
-                  <button type="button" class="back-chat-btn" data-back-chat>← 回聊天畫面</button>
-                </div>
-                <div class="subview-pad">
-                  <div class="sim-card" data-hs="settings-nav">
-                    <h4>🎨 個人偏好（Preferences）</h4>
-                    <p>調字體大小與深淺主題 · <strong>語音麥克風專頁 (Voice)</strong> · 完成音效提醒 · 快捷鍵</p>
-                  </div>
-                  <div class="sim-card" data-hs="perm-pill">
-                    <h4>🤖 助理大腦與安全把關（Agent）</h4>
-                    <p>選預設 AI 大腦 · <strong>安全權限專頁 (Permissions)</strong> · 瀏覽器信任網站清單</p>
-                  </div>
-                  <div class="sim-card" data-hs="settings-env">
-                    <h4>🖥️ 系統與跨機遠端（System）</h4>
-                    <p>切換「輕鬆極簡 / 工程進階」介面 · <strong>開啟手機遠端遙控 (Remote Control)</strong> · 帳號與安全密鑰</p>
+                  <div class="spot ctrl-pill" data-spot="6">
+                    <span class="spot-num">7</span> 🎤 用講的 ／ 快捷鍵
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Right Side Panel -->
-            <aside class="app-sidepanel">
-              <div class="sp-tabs">
-                <div class="sp-tab sp-active" data-hs="overview-panel" data-sp="overview">成果盒</div>
-                <div class="sp-tab" data-hs="side-artifacts" data-sp="artifacts">預覽</div>
-                <div class="sp-tab" data-hs="browser-tab" data-sp="browser">瀏覽器</div>
-                <div class="sp-tab dev-only" data-hs="review-tab" data-sp="review">差異</div>
-                <div class="sp-tab dev-only" data-hs="terminal-tab" data-sp="terminal">終端</div>
-                <div class="sp-tab" data-hs="swarm-tab" data-sp="swarm">AI團隊</div>
+            <!-- 右欄：成品預覽區 -->
+            <div class="mock-right">
+              <div class="spot preview-box" data-spot="7">
+                <div style="display:flex;align-items:center;gap:7px;font-size:0.84rem;font-weight:800;">
+                  <span class="spot-num">8</span> 成品預覽區
+                </div>
+                <div style="font-size:0.78rem;color:var(--muted);">
+                  AI 做好的文章、網頁、簡報都會直接開在這裡，不用切換視窗。
+                </div>
+                <div class="preview-mock-line" style="width:85%;"></div>
+                <div class="preview-mock-line" style="width:65%;"></div>
+                <div class="preview-mock-card">
+                  🌐 內建瀏覽器：點畫面哪裡想改，一按直接送給 AI 修！
+                </div>
               </div>
-              <div class="sp-content" id="spContent"></div>
-            </aside>
+            </div>
           </div>
         </div>
 
-        <!-- RIGHT: 3-SECOND PLAIN-LANGUAGE ENCYCLOPEDIA CARD -->
-        <aside class="inspector" id="inspectorPanel" aria-live="polite">
-          <div class="insp-top">
-            <span style="font-size:0.78rem;font-weight:900;color:var(--muted);" id="inspCounter">📍 點哪學哪</span>
-            <div class="tone-toggle" role="group" aria-label="切換白話或專業模式">
-              <button type="button" class="tone-btn active" data-tone="plain">🧸 白話好懂</button>
-              <button type="button" class="tone-btn pro-btn" data-tone="pro">⚡ 專業細節</button>
-            </div>
-          </div>
-
-          <div class="insp-badges" id="inspBadges"></div>
+        <!-- 右側：3 秒讀懂白話解說卡 -->
+        <aside class="guide-card" aria-live="polite">
           <div>
-            <h2 class="insp-title" id="inspTitle">載入中...</h2>
-            <div class="real-ui-tag">📍 真實軟體原名：<code id="inspEn">—</code></div>
+            <div class="guide-step" id="gStep">第 1 / 8 區</div>
+            <h2 class="guide-title" id="gTitle">載入中...</h2>
           </div>
 
-          <div class="insp-summary" id="inspSummary"></div>
-          <ul class="insp-bullets" id="inspBullets"></ul>
+          <p class="guide-plain" id="gPlain"></p>
 
-          <div class="insp-example">
-            <div class="insp-ex-bar">
-              <span id="inspExLabel">🗣️ 直接複製這句話用</span>
-              <button type="button" class="copy-mini" id="inspCopyBtn">一鍵複製</button>
+          <div class="example-box">
+            <div class="example-top">
+              <span>直接複製這句話貼給 AI 用</span>
+              <button type="button" class="copy-btn" id="gCopyBtn">複製這句話</button>
             </div>
-            <div class="insp-ex-code" id="inspExCode"></div>
+            <div class="example-text" id="gExample"></div>
           </div>
 
-          <div class="insp-tip" id="inspTip"></div>
+          <div class="guide-tip" id="gTip"></div>
 
-          <div class="insp-nav">
-            <button type="button" class="nav-step-btn" id="prevHsBtn">← 上一個</button>
-            <button type="button" class="nav-step-btn next" id="nextHsBtn">下一個 →</button>
+          <details class="more-detail" id="gMore">
+            <summary>在英文原版介面叫什麼？（點我看）</summary>
+            <p id="gDetail"></p>
+          </details>
+
+          <div class="guide-nav">
+            <button type="button" class="nav-btn" id="prevBtn">← 上一個</button>
+            <button type="button" class="nav-btn primary" id="nextBtn">看下一個 →</button>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- VIEW 2: DIRECTORY -->
-    <section class="view-pane" id="view-dir">
-      <div class="dir-controls">
-        <input type="search" id="dirSearch" class="dir-search" placeholder="用白話搜尋你想找的功能（例如：Drive、語音、排程、大腦、改畫面）..." autocomplete="off" />
-        <div class="filter-pills" id="zoneFilters"></div>
+    <!-- TAB 2: 4 張最真實的生活困擾解方 -->
+    <section class="pane" id="pane-solve">
+      <div class="solve-grid">
+        <article class="solve-card">
+          <div class="solve-icon">😰</div>
+          <h2>怕 AI 做半天，結果不是我要的？</h2>
+          <p>不需要背任何指令，只要在動工前加一句話，就能省下九成重做時間：</p>
+          <ol class="solve-steps">
+            <li>說清楚你的目標和對象（例如「給國中生看」）。</li>
+            <li>加上這句防呆口訣：<strong>「先給我 3 個方向讓我選，我說 OK 你再動手。」</strong></li>
+            <li>不滿意哪裡就直接用人話改：「字放大」「太囉唆，砍掉一半」。</li>
+          </ol>
+          <div class="solve-foot">
+            <button type="button" class="copy-btn" data-copy="請先給我 3 個簡單的設計方向讓我選，等我確認哪一個之後你再動手製作。">複製這句防呆口訣</button>
+            <button type="button" class="link-btn" data-jump="3">回畫面看在哪輸入</button>
+          </div>
+        </article>
+
+        <article class="solve-card">
+          <div class="solve-icon">🔄</div>
+          <h2>兩台電腦跑來跑去，用 Google Drive 怎麼同步？</h2>
+          <p>記住最單純的分法，兩邊電腦永遠一致、不衝突：</p>
+          <ol class="solve-steps">
+            <li><strong>教案、簡報、文件、圖片</strong>：把左下角切到<strong>「☁️ 雲端（Remote）」</strong>並直接掛載你的 Google Drive（<code>lohas007@gmail.com</code>），兩台電腦跟手機看到 100% 一樣的對話與檔案。</li>
+            <li><strong>需要本機軟體開的檔案</strong>：兩台電腦都裝 Google Drive 桌面版同步素材夾就好。</li>
+            <li><strong>唯一避坑</strong>：寫程式的資料夾不要放進 Google Drive，交給 GitHub 同步最穩。</li>
+          </ol>
+          <div class="solve-foot">
+            <button type="button" class="link-btn" data-jump="4">回畫面看切換按鈕</button>
+          </div>
+        </article>
+
+        <article class="solve-card">
+          <div class="solve-icon">🧸</div>
+          <h2>畫面一堆工程師名詞，看了就煩怎麼辦？</h2>
+          <p>Antigravity 內建了專門給一般工作者的「清爽模式」，10 秒就能打開：</p>
+          <ol class="solve-steps">
+            <li>點左下角 <strong>Settings（設定）</strong> → <strong>General</strong>。</li>
+            <li>找到 <strong>Interface Layout</strong>，切換成 <strong>Knowledge Work</strong>。</li>
+            <li>畫面立刻藏起所有複雜的程式工具，只留乾淨的聊天、文件與成品預覽，但 AI 聰明程度完全一樣！</li>
+          </ol>
+          <div class="solve-foot">
+            <button type="button" class="link-btn" data-jump="2">回畫面看設定位置</button>
+          </div>
+        </article>
+
+        <article class="solve-card">
+          <div class="solve-icon">🧠</div>
+          <h2>每次都要重複交代口氣和格式好累？</h2>
+          <p>把 Antigravity 當成新進助理，調教到滿意的那一次就叫它「抄筆記」：</p>
+          <ol class="solve-steps">
+            <li>成品修改到你很喜歡時，直接說：<strong>「我很喜歡這次的風格，幫我記下來，以後都照這個標準做。」</strong></li>
+            <li>系統會整理成一條清楚的規則給你看，按「同意」就永久生效。</li>
+            <li>平常你也可以直接使用已經設好的中文捷徑：<code>/備課</code>、<code>/網頁</code>、<code>/整理</code>、<code>/逐字稿</code>、<code>/影音</code>。</li>
+          </ol>
+          <div class="solve-foot">
+            <button type="button" class="copy-btn" data-copy="/learn 我很喜歡剛剛這份成品的風格與排版，請幫我存成永久規則，以後都照這個標準做。">複製「記住我」指令</button>
+            <button type="button" class="link-btn" data-jump="2">回畫面看外掛與設定</button>
+          </div>
+        </article>
       </div>
-      <div class="dir-grid" id="dirGrid"></div>
     </section>
 
-    <!-- VIEW 3: SHORTCUTS & TIPS -->
-    <section class="view-pane" id="view-tips">
-      <div class="sc-grid">
-        <div class="panel-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
-            <h2 style="font-size:1.18rem;font-weight:900;">⌨️ 最省力的鍵盤快捷鍵（挑 3 個記就好！）</h2>
-            <div class="tone-toggle" id="osToggle">
-              <button type="button" class="tone-btn active" data-os="win">Windows</button>
-              <button type="button" class="tone-btn pro-btn" data-os="mac">macOS</button>
-            </div>
-          </div>
-          <table class="sc-table">
-            <thead>
-              <tr><th>分類</th><th>想做什麼</th><th>按這組鍵</th></tr>
-            </thead>
-            <tbody id="scBody"></tbody>
-          </table>
-        </div>
-
-        <div class="panel-box">
-          <h2 style="font-size:1.18rem;font-weight:900;margin-bottom:14px;">🌟 零壓力駕馭 Antigravity 6 大心法</h2>
-          <div id="proTipsList"></div>
-          <div class="tip-card" style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.34);">
-            <h4>🚀 想更進一步做雙機同步或 16 關實作？</h4>
-            <p style="margin-bottom:8px;">可前往 <a href="../antigravity-guide/index.html" style="color:var(--emerald);font-weight:800;">Antigravity 終極實戰學院 ↗</a>（含決策精靈、雙機 Drive 架構圖與情境測驗），並可隨時執行 <code>sync-latest.ps1 -AutoPush</code> 自動同步官方新版。</p>
-            <button type="button" class="locate-btn" id="copySyncCmdBtn">📋 複製一鍵同步最新版指令</button>
-          </div>
-        </div>
+    <!-- TAB 3: 安靜的全文速查（平常不打擾視線，真的想查再來搜） -->
+    <section class="pane" id="pane-lookup">
+      <div class="search-wrap">
+        <input type="search" id="lookupInput" class="search-input" placeholder="輸入你想查的任何功能或名詞（例如：排程、語音、瀏覽器、模型、Drive）..." autocomplete="off" />
       </div>
+      <div class="lookup-list" id="lookupList"></div>
     </section>
 
     <footer>
-      <a href="../../index.html">🏠 返回互動網頁總站</a> ·
-      <a href="../antigravity-guide/index.html">🚀 16 關實戰學院</a> ·
-      官方文件同步日期：<strong id="footerDate">—</strong>
+      想更深入練習可逛 <a href="../antigravity-guide/index.html">進階實戰學院</a> · 右上方 🏠 圖示可隨時返回主頁
     </footer>
-  </main>
+  </div>
 
   <div class="toast" id="toast">已複製！</div>
 
   <script src="./data/encyclopedia-data.js"></script>
   <script>
-    let DATA = window.AGY_ENCYCLOPEDIA || null;
-    const STORE_VISITED = "agy-ui-ency-visited-v2";
-    let visited = new Set(JSON.parse(localStorage.getItem(STORE_VISITED) || '["layout-switch"]'));
-    let activeId = "layout-switch";
-    let tone = "plain";
-    let tourIndex = -1;
-    let currentOS = "win";
-    let dirZone = "全部";
-    let dirQuery = "";
-    let isRemoteSim = false;
-    let currentSideTab = "overview";
+    // 最核心、真正會用到的 8 個大區塊（完全白話、零雜訊）
+    const SPOTS = [
+      {
+        title: "開新對話：換一件事做，就開一張新白紙",
+        plain: "跟助理聊完「備課」想改做「網頁」時，點這裡開新對話。一個主題開一場，助理記憶最清楚、不會張冠李戴。",
+        example: "你好！我今天想整理一份給國中生看的重點講義，請先給我 3 種排版方式讓我選，我點頭你再動手。",
+        tip: "小撇步：只是想順口問一個無關的小問題，不用開新對話，直接打「/btw 你的問題」就能偷偷問完不打斷進度。",
+        detail: "原版名稱：New Conversation（快捷鍵 Ctrl+N / Cmd+N）。"
+      },
+      {
+        title: "我的資料夾：決定助理能看到哪些檔案",
+        plain: "把跟這件事有關的資料夾放進來，助理就只會專心處理裡面的檔案，不會亂碰你電腦裡其他私密資料。",
+        example: "請先幫我看一下這個資料夾裡有哪些檔案，幫我列出清單就好，先不要改任何東西。",
+        tip: "小撇步：你可以掛載電腦裡的資料夾，也可以在雲端模式直接掛載你 lohas007@gmail.com 的 Google Drive 資料夾！",
+        detail: "原版名稱：Projects（點旁邊的「+」可選本機資料夾或 Remote 雲端掛載 Google Drive / GitHub）。"
+      },
+      {
+        title: "外掛與設定：接上 Drive、切出最清爽介面",
+        plain: "像手機的 App Store 加設定頁：在這裡把 Google Drive、Gmail、Canva 接上來，也能一鍵把畫面切換成沒有工程名詞的清爽模式。",
+        example: "/learn 我很喜歡剛剛這份成品的口氣與格式，幫我存成以後通用的習慣！",
+        tip: "必做第一件事：打開 Settings > General > Interface Layout，選「Knowledge Work」，所有難懂的工程按鈕會立刻收起來！",
+        detail: "原版名稱：Plugins（外掛市集）與 Settings（v2.42.0 分為 Preferences、Agent、System 三大區塊，快捷鍵 Ctrl+,）。"
+      },
+      {
+        title: "聊天與確認區：直接拖截圖、貼檔案、講人話",
+        plain: "你不需要學寫什麼神奇咒語。遇到不會形容的畫面，直接截圖按 Ctrl+V 貼進來，或是把 Word／PDF 拖進視窗，它通通看得懂。",
+        example: "（貼上一張參考圖或截圖）幫我照這張圖的清爽感覺，把我的這段文字做成一個手機也能好讀的網頁。",
+        tip: "小撇步：看到 AI 寫的長文有某一句不滿意？直接把那句反白按 Ctrl+L，就能只針對那一句叫它改。",
+        detail: "支援圖片貼上、拖放檔案、@ 指定檔案，以及重要成品會自動整理成可點擊的卡片（Artifacts）。"
+      },
+      {
+        title: "這台電腦 ⇄ 雲端：決定助理在哪裡幫你做",
+        plain: "平常坐電腦前、要改本機檔案就用「這台電腦」；如果常在兩地兩台電腦工作，或希望關電腦後它繼續自動完成，就切到「雲端」。",
+        example: "（切到雲端並掛載 Google Drive 後）請讀取我 Google Drive 裡最新的講義，幫我整理成互動測驗。",
+        tip: "一句話記住：兩地同步用 Google Drive＋雲端模式最省心，兩台電腦跟手機看到的紀錄 100% 一樣！",
+        detail: "原版名稱：This Computer（本機，全方案可用）⇄ Remote（雲端 Remote Agents，需付費 Pro/Ultra 或企業啟用；快捷鍵 Ctrl+.）。"
+      },
+      {
+        title: "選 AI 大腦：不用背名字，照方案選這顆就好",
+        plain: "就像挑助手：日常九成的事情完全不用頻繁換來換去，選對預設那一顆就能又快又準幫你完成。",
+        example: "這個任務比較複雜，請先花點時間想清楚完整步驟，再開始幫我製作。",
+        tip: "無腦選法：付費帳號選「Orchestrator」（最聰明規劃＋高速執行）；免費帳號直接用預設的「Gemini Helium」就非常夠力！",
+        detail: "原版名稱：Model Selector（快捷鍵 Ctrl+/）。最新版包含 Orchestrator、Gemini Neon、Gemini Carbon、Gemini Helium 等。"
+      },
+      {
+        title: "用講的 ／ 快捷小幫手：懶得打字直接開口說",
+        plain: "構思靈感或要交代一長串事情時，按一下麥克風直接用講的比打字快三倍；打一個「/」還會跳出你設定好的中文快捷按鈕。",
+        example: "（按 Ctrl+M 直接說）「幫我把剛才那段文字整理成三個重點，口氣親切自然一點。」",
+        tip: "你已經有超好用的中文快捷鍵：開頭打 /備課、/網頁、/整理、/逐字稿、/影音 就能直接開工！",
+        detail: "原版名稱：Voice Input（快捷鍵 Ctrl+M）與 Slash Commands（輸入 / 開啟選單）。"
+      },
+      {
+        title: "成品預覽區：左邊聊、右邊直接看成品並點哪改哪",
+        plain: "AI 做好的報告、圖片、網頁會直接開在右邊分頁。最神的是內建瀏覽器：點一下畫面上覺得歪掉的地方按「Add to Chat」，AI 立刻精準修好！",
+        example: "幫我打開剛做好的網頁檢查看看，確認手機版字夠大、按鈕都按得動。",
+        tip: "小撇步：想把右邊放大到全螢幕細看成品？按 Ctrl+Shift+M，底部還是會留著小輸入框讓你邊看邊改。",
+        detail: "原版名稱：Overview Panel（Ctrl+Alt+O）與 Side Panel（Ctrl+Shift+B），內含 Artifacts 與 v2.42.0 瀏覽器元素選取器（Add to Chat）。"
+      }
+    ];
 
+    let cur = 0;
     let toastTimer = null;
+
     function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
     }
 
     function copyText(txt) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(() => showToast("✅ 已複製！直接貼給 Antigravity 就能用"));
+        navigator.clipboard.writeText(txt).then(() => showToast("已複製！直接貼給 Antigravity 就能用"));
       } else {
         const ta = document.createElement("textarea");
         ta.value = txt;
@@ -1242,426 +890,87 @@
         ta.select();
         document.execCommand("copy");
         ta.remove();
-        showToast("✅ 已複製！直接貼給 Antigravity 就能用");
+        showToast("已複製！直接貼給 Antigravity 就能用");
       }
     }
 
-    // Theme Toggle
-    const themeBtn = document.getElementById("themeBtn");
-    function applyTheme(t) {
-      document.documentElement.setAttribute("data-theme", t);
-      localStorage.setItem("hub-theme", t);
-      themeBtn.textContent = t === "light" ? "☀️" : "🌙";
+    // 切換主分頁（只有 3 個）
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id === `pane-${name}`));
     }
-    applyTheme(localStorage.getItem("hub-theme") || "dark");
-    themeBtn.addEventListener("click", () => {
-      const cur = document.documentElement.getAttribute("data-theme");
-      applyTheme(cur === "light" ? "dark" : "light");
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    // Mode Tabs
-    function switchMainView(v) {
-      document.querySelectorAll(".mode-tab").forEach(b => b.classList.toggle("active", b.dataset.view === v));
-      document.querySelectorAll(".view-pane").forEach(p => p.classList.toggle("active", p.id === `view-${v}`));
-    }
-    document.querySelectorAll(".mode-tab").forEach(b => b.addEventListener("click", () => switchMainView(b.dataset.view)));
-
-    // Beacons Toggle
-    const appWindow = document.getElementById("appWindow");
-    const toggleBeaconsBtn = document.getElementById("toggleBeaconsBtn");
-    toggleBeaconsBtn.addEventListener("click", () => {
-      const on = appWindow.classList.toggle("show-beacons");
-      toggleBeaconsBtn.classList.toggle("on", on);
-      toggleBeaconsBtn.textContent = on ? "🔦 顯示可點光點" : "🔦 隱藏可點光點";
-    });
-
-    // Layout Switcher (Default: Knowledge Work / 輕鬆極簡!)
-    function setSimLayout(mode, silent = false) {
-      const isKW = mode === "kw";
-      appWindow.classList.toggle("kw-mode", isKW);
-      document.getElementById("btnLayoutKW").classList.toggle("active", isKW);
-      document.getElementById("btnLayoutSE").classList.toggle("active", !isKW);
-      renderSidePanel(isKW && ["review", "terminal"].includes(currentSideTab) ? "overview" : currentSideTab);
-      if (!silent) {
-        showToast(isKW ? "🧸 已切回「輕鬆極簡介面」：所有複雜工程按鈕已藏起來！" : "🔧 已展開「工程進階介面」：顯示差異審查、終端機與工作複本");
-      }
-    }
-    document.getElementById("btnLayoutKW").addEventListener("click", (e) => {
-      e.stopPropagation();
-      setSimLayout("kw");
-      selectHotspot("layout-switch", false);
-    });
-    document.getElementById("btnLayoutSE").addEventListener("click", (e) => {
-      e.stopPropagation();
-      setSimLayout("se");
-      selectHotspot("layout-switch", false);
-    });
-
-    // Center Subview
-    function setCenterView(name) {
-      document.querySelectorAll(".center-subview").forEach(el => el.classList.toggle("active", el.id === `sub-${name}`));
-      document.getElementById("navAutomations").classList.toggle("nav-selected", name === "automations");
-      document.getElementById("navPlugins").classList.toggle("nav-selected", name === "plugins");
-      document.getElementById("navSettings").classList.toggle("nav-selected", name === "settings");
-    }
-    document.querySelectorAll("[data-back-chat]").forEach(btn => btn.addEventListener("click", () => setCenterView("chat")));
-
-    // Side Panel
-    function renderSidePanel(tab) {
-      currentSideTab = tab;
-      document.querySelectorAll(".sp-tab").forEach(t => t.classList.toggle("sp-active", t.dataset.sp === tab));
-      const box = document.getElementById("spContent");
-      const isKW = appWindow.classList.contains("kw-mode");
-
-      if (tab === "overview") {
-        box.innerHTML = `
-          <div style="font-size:0.68rem;color:#64748b;font-weight:800;">本次成果收納盒</div>
-          ${isKW ? "" : `<div class="ov-row" data-hs="review-tab"><span>📝 程式差異</span><span style="color:#34d399;font-family:monospace;">+142 -28</span></div>`}
-          <div class="ov-row"><span>📁 ${isKW ? "我的資料夾" : "Files 檔案樹"}</span><span style="color:#94a3b8;">8 檔</span></div>
-          ${isKW ? "" : `<div class="ov-row" data-hs="terminal-tab"><span>⌘ 終端機</span><span class="mini-tag">沙盒</span></div>`}
-          <div class="ov-row" data-hs="plugins-nav"><span>🧩 已接外掛</span><span style="color:#94a3b8;">3 個</span></div>
-          <div style="font-size:0.68rem;color:#64748b;font-weight:800;margin-top:6px;">點一下直接開啟成品</div>
-          <div class="ov-row" data-hs="side-artifacts"><span>📄 網站設計規劃書</span><span style="color:#34d399;">預覽</span></div>
-          <div class="ov-row" data-hs="browser-tab"><span>🌐 互動頁畫面</span><span style="color:#38bdf8;">開啟</span></div>
-        `;
-      } else if (tab === "artifacts") {
-        box.innerHTML = `
-          <div style="font-weight:800;color:#f8fafc;">📄 網站設計規劃書</div>
-          <div style="font-size:0.71rem;color:#94a3b8;">✨ 不滿意哪句？反白按 <code>c</code> 直接留評語改它！</div>
-          <div class="sim-card" style="padding:9px;">
-            <div style="color:#34d399;font-weight:800;margin-bottom:4px;">3 個清爽設計方向</div>
-            <div style="color:#cbd5e1;font-size:0.72rem;">• 選項 A：卡片闖關（推薦）<br>• 選項 B：問答互動實驗室<br>• 選項 C：一頁式重點整理</div>
-          </div>
-          <div style="margin-top:auto;padding:6px;border-radius:8px;background:rgba(16,185,129,0.2);color:#34d399;text-align:center;font-weight:800;">✓ 滿意！開始幫我做</div>
-        `;
-      } else if (tab === "browser") {
-        box.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-weight:800;color:#f8fafc;">🌐 內建瀏覽器</span>
-            <span class="mini-tag">指哪改哪</span>
-          </div>
-          <div style="padding:4px 7px;border-radius:6px;background:#080c15;color:#94a3b8;font-family:monospace;font-size:0.68rem;">正在預覽你的網頁...</div>
-          <div style="border:1.5px dashed #34d399;border-radius:10px;padding:10px;background:rgba(16,185,129,0.08);">
-            <div style="font-size:0.74rem;font-weight:800;color:#f8fafc;">🎯 已框選：標題文字區塊</div>
-            <div style="font-size:0.69rem;color:#94a3b8;margin:4px 0 8px;">不用打字形容位置，按一下直接送給 AI 改！</div>
-            <button type="button" id="simAddToChat" style="width:100%;padding:5px;border-radius:7px;border:none;background:#34d399;color:#022c22;font-weight:900;font-size:0.73rem;cursor:pointer;">＋ Add to Chat（送去改）</button>
-          </div>
-        `;
-        const btn = document.getElementById("simAddToChat");
-        if (btn) btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          showToast("🎯 已把框選區塊送進聊天框，現在只要說「字放大一點」就好！");
-          selectHotspot("browser-tab", false);
-        });
-      } else if (tab === "review") {
-        box.innerHTML = `
-          <div style="font-weight:800;color:#f8fafc;">📝 修改差異（追蹤修訂）</div>
-          <div class="diff-line diff-del">- 舊版：font-size: 14px;</div>
-          <div class="diff-line diff-add">+ 新版：font-size: 16px;</div>
-          <div style="margin-top:auto;padding:6px;border-radius:8px;background:#4f46e5;color:#fff;text-align:center;font-weight:800;">確認並推送上網 ↗</div>
-        `;
-      } else if (tab === "terminal") {
-        box.innerHTML = `
-          <div style="font-weight:800;color:#f8fafc;">⌘ 終端機（安全沙盒中）</div>
-          <div style="background:#050811;padding:9px;border-radius:8px;font-family:monospace;font-size:0.69rem;color:#34d399;flex:1;">
-            $ 自動驗證中...<br/>✓ 畫面排版正常<br/>✓ 零錯誤通過
-          </div>
-        `;
-      } else if (tab === "swarm") {
-        box.innerHTML = `
-          <div style="font-weight:800;color:#f8fafc;">🐝 AI 專案小隊 (Swarm)</div>
-          <div class="ov-row"><span>✍️ 寫稿助手</span><span style="color:#34d399;">完成</span></div>
-          <div class="ov-row"><span>🎨 排版助手</span><span style="color:#38bdf8;">施工中</span></div>
-          <div class="ov-row"><span>🔍 品管檢查員</span><span style="color:#f59e0b;">待驗收</span></div>
-          <div style="font-size:0.7rem;color:#94a3b8;">免費版也能派多個 AI 分工合作！</div>
-        `;
-      }
-      syncHotspotVisuals();
-    }
-
-    // Composer Popovers
-    const pop = document.getElementById("composerPopover");
-    document.getElementById("closePopBtn").addEventListener("click", () => pop.classList.remove("open"));
-
-    function openComposerPopover(type) {
-      const title = document.getElementById("popTitle");
-      const items = document.getElementById("popItems");
-      if (type === "slash") {
-        title.textContent = "/ 快捷絕招（點一下直接複製）";
-        items.innerHTML = [
-          ["/plan /grill-me", "先問清楚再做，絕不做歪"],
-          ["/swarm", "派一整個 AI 小隊分工做"],
-          ["/browser", "叫 AI 自己開網頁檢查"],
-          ["/btw", "順口問小問題不打斷主線"],
-          ["/compact", "聊太長時幫 AI 整理筆記"],
-          ["/learn", "把你的喜好存成永久習慣"]
-        ].map(([c, d]) => `<div class="pop-item" data-pop-copy="${c}"><strong>${c}</strong><div style="font-size:.69rem;color:#94a3b8;">${d}</div></div>`).join("");
-      } else if (type === "runtime") {
-        title.textContent = "切換施工地點（點一下立即體驗！）";
-        items.innerHTML = `
-          <div class="pop-item" data-set-rt="local"><strong>💻 在這台電腦 (This Computer)</strong><div style="font-size:.69rem;color:#94a3b8;">改你電腦檔案（關機就休息）</div></div>
-          <div class="pop-item" data-set-rt="remote"><strong>☁️ 在雲端跑 (Remote)</strong><div style="font-size:.69rem;color:#94a3b8;">接 Google Drive，兩地同步＋關機照跑</div></div>
-        `;
-      } else if (type === "model") {
-        title.textContent = "挑選 AI 大腦（點一下切換）";
-        items.innerHTML = [
-          ["✨ 聰明大腦 (Orchestrator)", "付費首選：最聰明規劃＋超快執行"],
-          ["⚡ 高速大腦 (Gemini Helium)", "免費版首選：日常寫作整理又快又準"],
-          ["🧠 深度大腦 (Gemini Neon)", "遇超難大企劃／複雜問題專用"],
-          ["🎨 靈感大腦 (Claude 5.5)", "換個文筆與排版美感視角"]
-        ].map(([m, d]) => `<div class="pop-item" data-set-model="${m}"><strong>${m}</strong><div style="font-size:.69rem;color:#94a3b8;">${d}</div></div>`).join("");
-      }
-      pop.classList.add("open");
-    }
-
-    pop.addEventListener("click", (e) => {
-      const rt = e.target.closest("[data-set-rt]");
-      if (rt) {
-        isRemoteSim = rt.dataset.setRt === "remote";
-        const btn = document.getElementById("btnRuntime");
-        btn.textContent = isRemoteSim ? "☁️ 在雲端跑 (Remote) ▾" : "💻 在這台電腦 ▾";
-        btn.classList.toggle("runtime-cloud", isRemoteSim);
-        document.getElementById("btnPerm").textContent = isRemoteSim ? "⚡ 雲端全自動 ▾" : "🛡️ 安全把關 ▾";
-        pop.classList.remove("open");
-        showToast(isRemoteSim ? "☁️ 已切到「雲端模式」：掛載 Google Drive，兩台電腦 100% 同步！" : "💻 已切回「這台電腦」：直接操作你本機資料夾與軟體");
-        return;
-      }
-      const mod = e.target.closest("[data-set-model]");
-      if (mod) {
-        document.getElementById("btnModel").textContent = mod.dataset.setModel + " ▾";
-        pop.classList.remove("open");
-        showToast("已切換大腦：" + mod.dataset.setModel);
-        return;
-      }
-      const cp = e.target.closest("[data-pop-copy]");
-      if (cp) { copyText(cp.dataset.popCopy); pop.classList.remove("open"); }
-    });
-
-    // Pain Scenarios Bar
-    function renderPainBar() {
-      const bar = document.getElementById("painBar");
-      const list = DATA.painScenarios || [];
-      bar.innerHTML = `<span class="pain-label">🎯 你現在想解決什麼？</span>` +
-        list.map(s => `<button type="button" class="pain-chip" data-pain="${s.id}" data-target="${s.target}" data-hint="${s.hint}">${s.icon} ${s.label}</button>`).join("");
-
-      bar.querySelectorAll(".pain-chip").forEach(chip => {
-        chip.addEventListener("click", () => {
-          bar.querySelectorAll(".pain-chip").forEach(c => c.classList.remove("active"));
-          chip.classList.add("active");
-          switchMainView("sim");
-          const tid = chip.dataset.target;
-          tourIndex = -1;
-          selectHotspot(tid, true);
-          if (tid === "runtime-switch") openComposerPopover("runtime");
-          else if (tid === "slash-btn") openComposerPopover("slash");
-          else pop.classList.remove("open");
-          showToast("💡 " + chip.dataset.hint);
-        });
+    // 選中 8 大區塊之一
+    function selectSpot(idx) {
+      cur = (idx + SPOTS.length) % SPOTS.length;
+      const s = SPOTS[cur];
+      document.querySelectorAll(".spot").forEach(el => {
+        el.classList.toggle("active", Number(el.dataset.spot) === cur);
       });
+      document.getElementById("gStep").textContent = `第 ${cur + 1} / ${SPOTS.length} 區`;
+      document.getElementById("gTitle").textContent = s.title;
+      document.getElementById("gPlain").textContent = s.plain;
+      document.getElementById("gExample").textContent = s.example;
+      document.getElementById("gTip").textContent = s.tip;
+      document.getElementById("gDetail").textContent = s.detail;
+      document.getElementById("gMore").open = false;
     }
 
-    // Inspector Logic
-    function getAllIds() { return Object.keys(DATA.hotspots || {}); }
-
-    function syncHotspotVisuals() {
-      document.querySelectorAll("[data-hs]").forEach(el => {
-        const id = el.dataset.hs;
-        el.classList.toggle("hs-active", id === activeId);
-        el.classList.toggle("hs-visited", visited.has(id));
-      });
-      const total = getAllIds().length;
-      const done = visited.size;
-      document.getElementById("exploredCount").textContent = `${done} / ${total}`;
-      document.getElementById("exploredFill").style.width = `${Math.round((done / total) * 100)}%`;
-    }
-
-    function selectHotspot(id, autoSwitchView = true) {
-      const item = DATA.hotspots[id];
-      if (!item) return;
-      activeId = id;
-      visited.add(id);
-      localStorage.setItem(STORE_VISITED, JSON.stringify([...visited]));
-
-      if (autoSwitchView) {
-        if (item.view) setCenterView(item.view);
-        if (item.sideTab) {
-          if (appWindow.classList.contains("kw-mode") && ["review", "terminal"].includes(item.sideTab)) {
-            setSimLayout("se", true);
-          }
-          renderSidePanel(item.sideTab);
-        }
-      }
-
-      const ids = getAllIds();
-      const idx = ids.indexOf(id);
-      document.getElementById("inspCounter").textContent =
-        tourIndex >= 0 ? `🎬 新手導覽第 ${tourIndex + 1} / ${DATA.tourOrder.length} 站` : `📍 白話百科 #${idx + 1} / ${ids.length}`;
-
-      document.getElementById("inspBadges").innerHTML = `
-        <span class="ibadge green">${item.badge}</span>
-        <span class="ibadge">${item.zone}</span>
-        <span class="ibadge amber">⌨️ ${item.shortcut}</span>
-      `;
-      document.getElementById("inspTitle").textContent = item.name;
-      document.getElementById("inspEn").textContent = item.enName;
-      document.getElementById("inspSummary").textContent = tone === "plain" ? item.plain : item.pro;
-      document.getElementById("inspBullets").innerHTML = item.bullets.map(b => `<li>${b}</li>`).join("");
-      document.getElementById("inspExLabel").textContent = `🗣️ ${item.exampleLabel || "直接複製這句話用"}`;
-      document.getElementById("inspExCode").textContent = item.example;
-      document.getElementById("inspTip").innerHTML = `<strong>💡 輕鬆駕馭秘訣：</strong>${item.tip}`;
-
-      syncHotspotVisuals();
-    }
-
-    appWindow.addEventListener("click", (e) => {
-      const target = e.target.closest("[data-hs]");
-      if (!target) return;
-      const id = target.dataset.hs;
-      tourIndex = -1;
-      if (id === "slash-btn") openComposerPopover("slash");
-      else if (id === "runtime-switch") openComposerPopover("runtime");
-      else if (id === "model-picker") openComposerPopover("model");
-      else pop.classList.remove("open");
-      if (id === "artifact-card") renderSidePanel("artifacts");
-      selectHotspot(id, true);
+    document.querySelectorAll(".spot").forEach(el => {
+      el.addEventListener("click", () => selectSpot(Number(el.dataset.spot)));
     });
+    document.getElementById("prevBtn").addEventListener("click", () => selectSpot(cur - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => selectSpot(cur + 1));
+    document.getElementById("gCopyBtn").addEventListener("click", () => copyText(SPOTS[cur].example));
 
-    document.querySelectorAll("[data-tone]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        tone = btn.dataset.tone;
-        document.querySelectorAll("[data-tone]").forEach(b => b.classList.toggle("active", b.dataset.tone === tone));
-        selectHotspot(activeId, false);
-      });
-    });
-
-    document.getElementById("inspCopyBtn").addEventListener("click", () => {
-      const item = DATA.hotspots[activeId];
-      if (item) copyText(item.example);
-    });
-
-    document.getElementById("prevHsBtn").addEventListener("click", () => {
-      if (tourIndex >= 0) {
-        tourIndex = (tourIndex - 1 + DATA.tourOrder.length) % DATA.tourOrder.length;
-        selectHotspot(DATA.tourOrder[tourIndex], true);
-      } else {
-        const ids = getAllIds();
-        selectHotspot(ids[(ids.indexOf(activeId) - 1 + ids.length) % ids.length], true);
+    // TAB 2 按鈕（複製口訣 / 跳回模擬畫面指定區塊）
+    document.getElementById("pane-solve").addEventListener("click", (e) => {
+      const cp = e.target.closest("[data-copy]");
+      if (cp) { copyText(cp.dataset.copy); return; }
+      const jmp = e.target.closest("[data-jump]");
+      if (jmp) {
+        switchTab("sim");
+        selectSpot(Number(jmp.dataset.jump));
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     });
 
-    document.getElementById("nextHsBtn").addEventListener("click", () => {
-      if (tourIndex >= 0) {
-        tourIndex = (tourIndex + 1) % DATA.tourOrder.length;
-        selectHotspot(DATA.tourOrder[tourIndex], true);
-      } else {
-        const ids = getAllIds();
-        selectHotspot(ids[(ids.indexOf(activeId) + 1) % ids.length], true);
-      }
-    });
-
-    document.getElementById("startTourBtn").addEventListener("click", () => {
-      switchMainView("sim");
-      tourIndex = 0;
-      selectHotspot(DATA.tourOrder[0], true);
-      showToast("🎬 3 分鐘新手導覽開始！點右下「下一個 →」輕鬆逛完 12 個必學按鈕");
-    });
-
-    // VIEW 2: DIRECTORY
-    function renderZoneFilters() {
-      const zones = ["全部", ...new Set(Object.values(DATA.hotspots).map(h => h.zone))];
-      const box = document.getElementById("zoneFilters");
-      box.innerHTML = zones.map(z => `<button type="button" class="pill-btn${z === dirZone ? " on" : ""}" data-z="${z}">${z}</button>`).join("");
-      box.querySelectorAll("[data-z]").forEach(b => {
-        b.addEventListener("click", () => { dirZone = b.dataset.z; renderZoneFilters(); renderDirectory(); });
+    // TAB 3 安靜速查（讀取完整 30 篇資料，平常完全隱藏不干擾）
+    let ALL_ITEMS = [];
+    function renderLookup(q = "") {
+      const kw = q.trim().toLowerCase();
+      const filtered = ALL_ITEMS.filter(h => {
+        if (!kw) return true;
+        return `${h.name} ${h.enName} ${h.plain} ${h.example} ${h.shortcut}`.toLowerCase().includes(kw);
       });
-    }
-
-    function renderDirectory() {
-      const q = dirQuery.trim().toLowerCase();
-      const list = Object.values(DATA.hotspots).filter(h => {
-        const zOk = dirZone === "全部" || h.zone === dirZone;
-        const hay = `${h.name} ${h.enName} ${h.zone} ${h.plain} ${h.pro} ${h.example} ${h.tip} ${h.shortcut}`.toLowerCase();
-        return zOk && (!q || hay.includes(q));
-      });
-      document.getElementById("dirGrid").innerHTML = list.map(h => `
-        <article class="dir-card">
-          <div class="insp-badges">
-            <span class="ibadge green">${h.zone}</span>
-            <span class="ibadge amber">⌨️ ${h.shortcut}</span>
-          </div>
+      const box = document.getElementById("lookupList");
+      box.innerHTML = filtered.map(h => `
+        <div class="lookup-item">
           <h3>${h.name}</h3>
-          <div style="font-size:0.74rem;color:var(--muted);">真實原名：<code>${h.enName}</code></div>
+          <div class="lookup-en">${h.enName} · ${h.shortcut}</div>
           <p>${h.plain}</p>
-          <div style="font-size:0.79rem;color:var(--muted);background:var(--bg-soft);padding:8px 10px;border-radius:10px;">
-            <strong>直接這樣用：</strong>${h.example}
-          </div>
-          <button type="button" class="locate-btn" data-locate="${h.id}">📍 在擬真介面指給我看</button>
-        </article>
-      `).join("") || `<div class="panel-box" style="grid-column:1/-1;text-align:center;color:var(--muted);">找不到符合的項目，試著換個白話關鍵字。</div>`;
-    }
-
-    document.getElementById("dirSearch").addEventListener("input", (e) => { dirQuery = e.target.value; renderDirectory(); });
-    document.getElementById("dirGrid").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-locate]");
-      if (!btn) return;
-      tourIndex = -1;
-      switchMainView("sim");
-      selectHotspot(btn.dataset.locate, true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      showToast("📍 已在擬真介面幫你亮燈定位！");
-    });
-
-    // VIEW 3: SHORTCUTS & TIPS
-    function renderShortcuts() {
-      document.getElementById("scBody").innerHTML = (DATA.shortcuts || []).map(s => `
-        <tr>
-          <td><span class="ibadge green">${s.cat}</span></td>
-          <td>${s.action}</td>
-          <td><span class="key-cap">${currentOS === "win" ? s.win : s.mac}</span></td>
-        </tr>
-      `).join("");
-    }
-    document.getElementById("osToggle").querySelectorAll("[data-os]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentOS = btn.dataset.os;
-        document.getElementById("osToggle").querySelectorAll("[data-os]").forEach(b => b.classList.toggle("active", b.dataset.os === currentOS));
-        renderShortcuts();
-      });
-    });
-
-    function renderProTips() {
-      document.getElementById("proTipsList").innerHTML = (DATA.proTips || []).map(t => `
-        <div class="tip-card">
-          <h4>${t.title}</h4>
-          <p>${t.desc}</p>
         </div>
-      `).join("");
+      `).join("") || `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px;">找不到符合「${q}」的項目，換個白話詞試試看！</p>`;
     }
 
-    document.getElementById("copySyncCmdBtn").addEventListener("click", () => {
-      copyText("powershell -ExecutionPolicy Bypass -File C:\\Users\\lohas\\.gemini\\antigravity\\scratch\\interactive-hub\\pages\\antigravity-ui-encyclopedia\\sync-latest.ps1 -AutoPush");
-    });
+    document.getElementById("lookupInput").addEventListener("input", (e) => renderLookup(e.target.value));
 
-    async function boot() {
+    async function init() {
+      selectSpot(0);
+      let data = window.AGY_ENCYCLOPEDIA || null;
       try {
         const res = await fetch("./data/encyclopedia-data.json", { cache: "no-store" });
-        if (res.ok) DATA = await res.json();
+        if (res.ok) data = await res.json();
       } catch (_) {}
-      if (!DATA) return;
-
-      const m = DATA.meta || {};
-      document.getElementById("simVerBadge").textContent = `v${m.appVersion || "2.42.0"}`;
-      document.getElementById("footerDate").textContent = m.lastSyncedAt || "—";
-
-      renderPainBar();
-      renderSidePanel("overview");
-      selectHotspot("layout-switch", false);
-      renderZoneFilters();
-      renderDirectory();
-      renderShortcuts();
-      renderProTips();
+      if (data && data.hotspots) {
+        ALL_ITEMS = Object.values(data.hotspots);
+        renderLookup("");
+      }
     }
-    boot();
+    init();
   </script>
 </body>
 </html>

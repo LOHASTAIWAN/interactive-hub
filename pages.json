@@ -5,10 +5,10 @@
   "pages": [
     {
       "slug": "antigravity-ui-encyclopedia",
-      "title": "輕鬆駕馭 Antigravity｜白話擬真介面點哪學哪百科",
+      "title": "3 分鐘輕鬆用懂 Antigravity｜極簡擬真操作指南",
       "category": "AI 工具教學",
-      "tags": ["零術語白話", "點哪學哪", "擬真介面", "7 大困擾直達"],
-      "summary": "專為厭倦複雜名詞的使用者打造！預設最清爽的「輕鬆極簡介面」，內建 7 大日常困擾一鍵指路條、全中文白話對照真實英文原名、30 個可點擊擬真按鈕即時解說與一鍵複製範本，3 分鐘輕鬆駕馭 Antigravity。",
+      "tags": ["極簡無壓力", "白話零術語", "8 區點哪學哪", "生活情境解方"],
+      "summary": "徹底告別雜亂介面與工程名詞！以明亮留白的極簡畫面呈現最核心的 8 個操作區塊，點哪裡就用一句人話教你怎麼用，並整理 4 大常見困擾解法與安靜速查搜尋。",
       "date": "2026-12-19",
       "path": "pages/antigravity-ui-encyclopedia/index.html",
       "icon": "🖥️",
