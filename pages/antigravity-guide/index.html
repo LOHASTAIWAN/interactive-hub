@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Antigravity 終極實戰學院｜入門到專業手把手互動教學</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b18;
+      --bg-2: #0d1428;
+      --surface: rgba(16, 24, 48, 0.78);
+      --surface-solid: #111a34;
+      --surface-hover: rgba(24, 36, 70, 0.88);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.3);
+      --text: #f1f5f9;
+      --text-2: #cbd5e1;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --purple: #a855f7;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --code-bg: rgba(2, 6, 23, 0.72);
+      --shadow: 0 22px 50px rgba(2, 6, 23, 0.55);
+      --radius: 20px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5fb;
+      --bg-2: #e8effa;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --surface-hover: #ffffff;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.22);
+      --text: #0f172a;
+      --text-2: #334155;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --cyan: #0891b2;
+      --emerald: #059669;
+      --purple: #7c3aed;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --code-bg: #0f172a;
+      --shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 15% 0%, rgba(99, 102, 241, 0.22), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 88% 8%, rgba(6, 182, 212, 0.18), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 50% 95%, rgba(168, 85, 247, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    code, pre {
+      font-family: "JetBrains Mono", Consolas, monospace;
+    }
+
+    /* Sticky Glass Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .back-link:hover { border-color: var(--cyan); transform: translateX(-2px); }
+
+    .brand-pill {
+      font-weight: 900;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      background: linear-gradient(110deg, var(--cyan), var(--primary), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: none;
+      white-space: nowrap;
+    }
+    @media (min-width: 1220px) { .brand-pill { display: inline-block; } }
+
+    .nav-links {
+      display: flex;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.81rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .btn-pill:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .btn-pill.highlight {
+      background: linear-gradient(120deg, rgba(99, 102, 241, 0.2), rgba(6, 182, 212, 0.22));
+      border-color: rgba(6, 182, 212, 0.45);
+    }
+
+    .xp-bar-track {
+      height: 3px;
+      width: 100%;
+      background: rgba(148, 163, 184, 0.14);
+    }
+    .xp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan), var(--primary), var(--purple));
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 36px 20px 88px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 40px 32px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.22), transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(168, 85, 247, 0.2), transparent 45%),
+        var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 44px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero { padding: 28px 20px; }
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.55; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+    .hero h1 span {
+      background: linear-gradient(115deg, #38bdf8, #818cf8 48%, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.04rem;
+      color: var(--text-2);
+      margin-bottom: 24px;
+      max-width: 640px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(120deg, var(--primary), var(--cyan));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(6, 182, 212, 0.42); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:hover { border-color: var(--cyan); transform: translateY(-2px); }
+
+    /* Learner HUD */
+    .hud-card {
+      background: color-mix(in srgb, var(--bg-2) 82%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .hud-progress-wrap {
+      background: rgba(148, 163, 184, 0.16);
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .hud-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan), var(--purple));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+    .hud-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .hud-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .hud-stat b { display: block; font-size: 1.18rem; font-weight: 900; }
+    .hud-stat span { font-size: 0.75rem; color: var(--muted); }
+
+    .version-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .version-chip {
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    /* Section Styling */
+    .section {
+      margin-bottom: 58px;
+      scroll-margin-top: 84px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .section h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 720px;
+      margin-top: 4px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    /* Decision Wizard */
+    .wizard-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) { .wizard-grid { grid-template-columns: 1fr; } }
+
+    .wizard-q {
+      margin-bottom: 16px;
+    }
+    .wizard-q label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-2);
+      margin-bottom: 8px;
+    }
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .seg-btn {
+      padding: 11px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .seg-btn:hover { border-color: var(--cyan); color: var(--text); }
+    .seg-btn.active {
+      background: linear-gradient(125deg, rgba(99, 102, 241, 0.25), rgba(6, 182, 212, 0.22));
+      border-color: var(--cyan);
+      color: var(--text);
+      box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.18);
+    }
+
+    .wizard-result {
+      border-radius: 18px;
+      padding: 24px;
+      background: linear-gradient(145deg, rgba(99, 102, 241, 0.14), rgba(6, 182, 212, 0.12));
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .rec-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--cyan);
+      color: #031524;
+      font-weight: 900;
+      font-size: 0.78rem;
+      width: fit-content;
+    }
+    .wizard-result h3 {
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+    .wizard-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wizard-steps li {
+      font-size: 0.9rem;
+      color: var(--text-2);
+      padding-left: 22px;
+      position: relative;
+    }
+    .wizard-steps li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+      font-weight: 900;
+    }
+    .wizard-note {
+      font-size: 0.84rem;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--text);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 22px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 0.89rem;
+    }
+    th, td {
+      padding: 13px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: color-mix(in srgb, var(--primary) 12%, var(--surface-solid));
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight-col { background: rgba(6, 182, 212, 0.06); }
+    .pill-mini {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .pill-green { background: rgba(16, 185, 129, 0.18); color: var(--emerald); }
+    .pill-amber { background: rgba(245, 158, 11, 0.18); color: var(--amber); }
+    .pill-rose { background: rgba(244, 63, 94, 0.18); color: var(--rose); }
+    .pill-cyan { background: rgba(6, 182, 212, 0.18); color: var(--cyan); }
+
+    /* Dual PC Sync Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.32);
+    }
+
+    .sync-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    @media (max-width: 900px) { .sync-grid { grid-template-columns: 1fr; } }
+
+    .svg-box {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+
+    .danger-accordion {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    details.callout {
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.34);
+      border-radius: 16px;
+      padding: 15px 18px;
+    }
+    details.callout.tip {
+      background: rgba(16, 185, 129, 0.08);
+      border-color: rgba(16, 185, 129, 0.34);
+    }
+    details.callout summary {
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    details.callout summary::after {
+      content: "展開詳解 ▾";
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    details.callout[open] summary::after { content: "收合 ▴"; }
+    details.callout .callout-body {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text-2);
+    }
+
+    /* Curriculum Tracks */
+    .track-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .track-group {
+      margin-bottom: 28px;
+    }
+    .track-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--track-color, var(--primary));
+      margin-bottom: 14px;
+    }
+    .track-banner h3 {
+      font-size: 1.18rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .track-banner p { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+
+    .module-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .module-card.done {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .module-head {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .module-head:hover { background: var(--surface-hover); }
+    .module-head-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .check-circle {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+      background: transparent;
+      color: transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .module-card.done .check-circle {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+    .module-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      line-height: 1.4;
+    }
+    .module-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .chev {
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+    .module-card.open .chev { transform: rotate(180deg); }
+
+    .module-body {
+      display: none;
+      padding: 0 22px 22px 62px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 640px) { .module-body { padding: 0 16px 18px 16px; } }
+    .module-card.open .module-body { display: block; }
+
+    .goal-box {
+      margin-top: 16px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(99, 102, 241, 0.11);
+      border-left: 3px solid var(--primary);
+      font-size: 0.92rem;
+    }
+
+    .step-ol {
+      margin: 16px 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      color: var(--text-2);
+      font-size: 0.94rem;
+    }
+    .step-ol li::marker { color: var(--cyan); font-weight: 800; }
+    .step-ol code, .inline-code {
+      background: rgba(99, 102, 241, 0.16);
+      color: var(--cyan);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.85em;
+    }
+    [data-theme="light"] .step-ol code, [data-theme="light"] .inline-code {
+      background: rgba(79, 70, 229, 0.1);
+      color: #4338ca;
+    }
+
+    .prompt-box {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      margin: 14px 0;
+    }
+    .prompt-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+    .copy-btn {
+      padding: 4px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .copy-btn:hover { background: var(--primary); border-color: var(--primary); }
+    .prompt-text {
+      font-family: "JetBrains Mono", "Noto Sans TC", monospace;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #f1f5f9;
+    }
+
+    .tip-box {
+      font-size: 0.88rem;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.28);
+      color: var(--text-2);
+      margin-bottom: 14px;
+    }
+
+    .module-foot {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .done-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .module-card.done .done-btn {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    /* Models Grid */
+    .scenario-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .model-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .model-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: var(--m-color, var(--primary));
+    }
+    .model-card.spotlight {
+      border-color: var(--m-color, var(--cyan));
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(6, 182, 212, 0.22);
+    }
+    .model-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .model-card h3 { font-size: 1.08rem; font-weight: 900; }
+    .model-tier {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16);
+      white-space: nowrap;
+    }
+    .model-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .model-card p { font-size: 0.89rem; color: var(--text-2); }
+
+    /* Command Palette */
+    .cmd-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .cmd-search {
+      flex: 1 1 260px;
+      max-width: 380px;
+      padding: 11px 16px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .cmd-search:focus { border-color: var(--cyan); }
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .cmd-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cmd-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .cmd-name {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+    .cmd-surface {
+      font-size: 0.74rem;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .cmd-desc { font-size: 0.88rem; color: var(--text-2); flex: 1; }
+    .cmd-ex {
+      background: var(--code-bg);
+      color: #cbd5e1;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.79rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .cmd-ex code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .quiz-item:last-of-type { border-bottom: none; }
+    .quiz-q {
+      font-weight: 800;
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+    }
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .quiz-opt {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 0.89rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--cyan); color: var(--text); }
+    .quiz-opt.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--emerald); color: var(--text); }
+    .quiz-opt.wrong { background: rgba(244, 63, 94, 0.18); border-color: var(--rose); color: var(--text); }
+    .quiz-explain {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: rgba(99, 102, 241, 0.12);
+      font-size: 0.88rem;
+      color: var(--text-2);
+      display: none;
+    }
+    .quiz-explain.show { display: block; }
+    .quiz-summary {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: linear-gradient(120deg, rgba(16, 185, 129, 0.18), rgba(99, 102, 241, 0.18));
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Version / Update Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .release-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 17px;
+      margin-bottom: 12px;
+    }
+    .release-card ul {
+      margin-top: 8px;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--text-2);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--cyan);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 300;
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-link" href="../../index.html">← 返回總站</a>
+        <span class="brand-pill">ANTIGRAVITY ACADEMY</span>
+      </div>
+      <nav class="nav-links" aria-label="章節導覽">
+        <a href="#sec-remote">🧭 本機 vs 雲端</a>
+        <a href="#sec-sync">🔄 雙機同步</a>
+        <a href="#sec-tracks">🎓 入門到專業</a>
+        <a href="#sec-models">⚡ 模型選配</a>
+        <a href="#sec-commands">🔍 指令速查</a>
+        <a href="#sec-quiz">🏆 實戰測驗</a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="btn-pill highlight" id="openVersionModal" type="button">
+          🔄 <span id="topVersionLabel">版本中心</span>
+        </button>
+        <button class="btn-pill" id="themeToggle" type="button" aria-label="切換深淺主題">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+    <div class="xp-bar-track"><div class="xp-bar-fill" id="topXpFill"></div></div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="live-badge">
+            <span class="live-dot"></span>
+            <span id="heroSyncText">已對齊官方最新文件與版本快照</span>
+          </div>
+          <h1>Google Antigravity<br /><span>終極實戰學院</span></h1>
+          <p class="hero-desc">
+            從零基礎安裝、模型選配、<code>This Computer</code> 與 <code>Remote</code> 深度定位、兩地雙機 Google Drive 零衝突同步，一路手把手帶你晉升多代理 <code>/swarm</code> 與雲端自動化專業玩家——並內建<strong>與官方新版隨時同步更新引擎</strong>。
+          </p>
+          <div class="hero-cta">
+            <a class="btn-primary" href="#sec-tracks">🚀 開始 16 關手把手闖關</a>
+            <a class="btn-secondary" href="#sec-remote">🧭 先解惑：This Computer vs Remote</a>
+            <button class="btn-secondary" id="heroVersionBtn" type="button">🔄 隨時同步新版教學</button>
+          </div>
+        </div>
+
+        <aside class="hud-card" aria-label="個人學習進度儀表板">
+          <div class="hud-top">
+            <span class="rank-badge" id="rankBadge">🌱 軌道見習生</span>
+            <span style="font-size:0.84rem;color:var(--muted)" id="xpPercent">0% 完成</span>
+          </div>
+          <div class="hud-progress-wrap">
+            <div class="hud-progress-bar" id="hudProgressBar"></div>
+          </div>
+          <div class="hud-stats">
+            <div class="hud-stat">
+              <b id="statCompleted">0 / 16</b>
+              <span>實戰關卡</span>
+            </div>
+            <div class="hud-stat">
+              <b id="statQuiz">0 / 6</b>
+              <span>測驗答對</span>
+            </div>
+            <div class="hud-stat">
+              <b id="statDocs">162</b>
+              <span>官方對齊文件</span>
+            </div>
+          </div>
+          <div class="version-strip" id="heroVersionChips"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 1: THIS COMPUTER VS REMOTE -->
+    <section class="section" id="sec-remote">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">CORE ARCHITECTURE · 定位與選擇精靈</span>
+          <h2>🧭 This Computer vs Remote：到底差在哪？我該選哪一個？</h2>
+          <p class="section-sub">先別被「Remote」字眼迷惑，只需回答 3 個情境題，立即算出最適合你的執行模式，再看完整四模式對照表。</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="wizard-grid">
+          <div>
+            <div class="wizard-q">
+              <label>1. 你的任務需要存取哪些工具或檔案？</label>
+              <div class="seg-group" data-q="files">
+                <button type="button" class="seg-btn active" data-val="local">💻 本機專屬軟體（Blender/Office/C槽檔案）</button>
+                <button type="button" class="seg-btn" data-val="cloud">☁️ 已在 GitHub 或 Google Drive 上</button>
+              </div>
+            </div>
+            <div class="wizard-q">
+              <label>2. 當你蓋上筆電、電腦關機或休眠時，任務需要繼續跑嗎？</label>
+              <div class="seg-group" data-q="power">
+                <button type="button" class="seg-btn active" data-val="stay">🔌 不用，我在電腦前或這台會開著</button>
+                <button type="button" class="seg-btn" data-val="sleep">🌙 要！關機/外出後仍要在背景自動跑完</button>
+              </div>
+            </div>
+            <div class="wizard-q" style="margin-bottom:0">
+              <label>3. 你現在人在哪裡操作？</label>
+              <div class="seg-group" data-q="where">
+                <button type="button" class="seg-btn active" data-val="desk">🖥️ 就坐在本機電腦前面</button>
+                <button type="button" class="seg-btn" data-val="away">📱 在外用手機、平板或另一台電腦</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-result" id="wizardResult">
+            <!-- JS dynamically populated -->
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>比較維度</th>
+                <th>💻 This Computer（本機執行）</th>
+                <th>☁️ Remote（Remote Agents 雲端）</th>
+                <th>📱 Remote Control（遠端遙控本機）</th>
+                <th>🐧 Connect over SSH</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AI 在哪裡施工？</strong></td>
+                <td>就在你眼前這台電腦</td>
+                <td><strong>Google 管理的隔離雲端環境</strong></td>
+                <td>你家中/辦公室開著的那台本機</td>
+                <td>你自己的遠端 64-bit Linux 主機</td>
+              </tr>
+              <tr>
+                <td><strong>電腦關機／休眠後</strong></td>
+                <td><span class="pill-mini pill-rose">任務中斷</span></td>
+                <td><span class="pill-mini pill-green">雲端持續執行</span>（支援排程與 /swarm）</td>
+                <td><span class="pill-mini pill-amber">手機可關，但主電腦必須開著</span></td>
+                <td><span class="pill-mini pill-green">伺服器繼續跑，醒來自動重連</span></td>
+              </tr>
+              <tr>
+                <td><strong>檔案與工具存取</strong></td>
+                <td>本機全部資料夾、Python/Blender/本機 MCP 與外掛</td>
+                <td>掛載 <strong>GitHub、Google Drive</strong>、上傳檔（單檔 ≤8MB）、雲端 OAuth 外掛</td>
+                <td>完全存取主電腦的本機檔案、未存檔編輯與本機工具</td>
+                <td>遠端 Linux 主機的資料夾、工具與 Git worktrees</td>
+              </tr>
+              <tr>
+                <td><strong>能否互相移動？</strong></td>
+                <td colspan="2">
+                  ✅ <strong>GitHub 專案設定可一鍵互轉</strong>：透過 <code>Clone from This Computer</code> / <code>Clone from Remote</code>。<br />
+                  ⚠️ <strong>單一進行中對話不能直接互拖</strong>：需透過 Git Push / Google Drive 共享成品 + 進度檔開新對話接力。
+                </td>
+                <td>就是直接接手同一個本機對話（即時雙向同步）</td>
+                <td>獨立 SSH 專案視窗</td>
+              </tr>
+              <tr>
+                <td><strong>方案資格門檻</strong></td>
+                <td><span class="pill-mini pill-green">全方案皆可用</span></td>
+                <td><span class="pill-mini pill-cyan">付費 Google AI Pro / Ultra</span> 或啟用之 Workspace Team/PAYG</td>
+                <td>個人帳號／啟用政策之 Team 與 Workspace</td>
+                <td>個人與企業方案（需 Linux 主機）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DUAL COMPUTER + GOOGLE DRIVE SYNC -->
+    <section class="section" id="sec-sync">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">CROSS-MACHINE PLAYBOOK · 兩地兩台電腦完美一致</span>
+          <h2>🔄 兩地工作 × Google Drive（<code>lohas007@gmail.com</code>）黃金同步藍圖</h2>
+          <p class="section-sub">點擊下方 4 種工作流切換架構圖，看清楚哪些該走 Remote + Drive、哪些該走 GitHub，以及千萬不能踩的同步地雷！</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="tabs" id="syncTabs">
+          <button type="button" class="tab-btn active" data-sync="cloud">☁️ 方案 A：Remote + Google Drive（最省力）</button>
+          <button type="button" class="tab-btn" data-sync="mirror">📂 方案 B：本機軟體 + Drive 桌面版（純文件）</button>
+          <button type="button" class="tab-btn" data-sync="git">⚡ 方案 C：程式與網頁雙軌（GitHub + 三檔記憶）</button>
+          <button type="button" class="tab-btn" data-sync="rc">📱 方案 D：異地遙控主力機（Remote Control）</button>
+        </div>
+
+        <div class="sync-grid" id="syncView">
+          <!-- JS rendered -->
+        </div>
+
+        <div class="danger-accordion">
+          <details class="callout">
+            <summary>🚨 紅燈避坑 1：為什麼絕不能把 <code>.git</code> 與 <code>node_modules</code> 丟進 Google Drive？</summary>
+            <div class="callout-body">
+              <p>Google Drive 桌面版是「逐檔比對同步」，當你在電腦 A 切換分支或跑 <code>npm install</code> 時，會瞬間改寫數千個小檔與 <code>.git/index.lock</code>。若此時電腦 B 也開著同步，極容易產生 <strong>衝突複本（Conflict Copy）導致整個 Git 倉庫損毀</strong>、同步引擎卡死 100% CPU！</p>
+              <p style="margin-top:8px;"><strong>✅ 正確解法：</strong>所有程式碼與互動網頁專案（例如 <code>interactive-hub</code>）一律放本機硬碟＋用 <strong>GitHub</strong> 同步；教案 Word/PPT、圖片、影片、PDF 才放 Google Drive！</p>
+            </div>
+          </details>
+
+          <details class="callout tip">
+            <summary>💡 紅燈避坑 2：如何同步兩台電腦的 Antigravity 個人規則（Rules）與 Skills？</summary>
+            <div class="callout-body">
+              <p><strong>切勿把整個 <code>%USERPROFILE%\.gemini</code> 放進 Google Drive！</strong>裡面含大量本機快取、對話鎖檔與加密憑證。</p>
+              <p style="margin-top:8px;"><strong>✅ 雙重完美同步法：</strong></p>
+              <ul style="margin-left:18px;margin-top:4px;">
+                <li><strong>Remote 雲端對話</strong>：從 <code>Plugins &gt; Skills &gt; + Add Skill</code> 上傳個人技能到帳號，並在 Repo 內放 <code>AGENTS.md</code>，兩地自動 100% 一致。</li>
+                <li><strong>兩台本機電腦</strong>：只在 Google Drive 放一份純文字 <code>Antigravity-Rules-Sync/</code> 備份夾（只放你的規則與自訂 <code>skills/</code>），換機時用一行 PowerShell 腳本同步進本機即可！</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BEGINNER TO PRO CURRICULUM -->
+    <section class="section" id="sec-tracks">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">HANDS-ON CURRICULUM · 4 階段 × 16 關手把手實作</span>
+          <h2>🎓 從入門到專業：實戰闖關地圖</h2>
+          <p class="section-sub">每一關都附帶「手把手步驟」「一鍵複製黃金指令」與「老手避坑心法」。每做完一關就按勾選，進度會自動記在你的瀏覽器裡！</p>
+        </div>
+      </div>
+
+      <div class="track-controls">
+        <div class="tabs" id="trackFilterTabs" style="margin-bottom:0">
+          <button type="button" class="tab-btn active" data-track="all">全部 16 關</button>
+          <button type="button" class="tab-btn" data-track="beginner">🌱 Level 1 入門啟航</button>
+          <button type="button" class="tab-btn" data-track="intermediate">🚀 Level 2 進階實戰</button>
+          <button type="button" class="tab-btn" data-track="remote">🌐 Level 3 跨機雲端</button>
+          <button type="button" class="tab-btn" data-track="pro">⚡ Level 4 專業大師</button>
+        </div>
+        <button type="button" class="btn-pill" id="toggleUndoneBtn">只顯示未完成關卡</button>
+      </div>
+
+      <div id="tracksContainer"></div>
+    </section>
+
+    <!-- SECTION 4: MODELS ADVISOR -->
+    <section class="section" id="sec-models">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">FRONTIER MODELS · 2026 最新模型與思考層級</span>
+          <h2>⚡ 模型與思考深度互動選配器</h2>
+          <p class="section-sub">點選你現在要做的任務情境，立即高亮最適合的模型與建議 Thinking Level（資料來自 <code>guide-data.json</code>，新版自動同步）。</p>
+        </div>
+      </div>
+
+      <div class="scenario-bar" id="modelScenarios">
+        <button type="button" class="tab-btn active" data-scene="daily">🎯 日常開發／寫互動網頁（預設推薦）</button>
+        <button type="button" class="tab-btn" data-scene="hard">🧠 超複雜架構／追查棘手 Bug</button>
+        <button type="button" class="tab-btn" data-scene="fast">⚡ 免費版／高頻腳本／快速修改</button>
+        <button type="button" class="tab-btn" data-scene="creative">🎨 文案語感／第二視角審查</button>
+      </div>
+
+      <div class="models-grid" id="modelsGrid"></div>
+    </section>
+
+    <!-- SECTION 5: SLASH COMMANDS -->
+    <section class="section" id="sec-commands">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">COMMAND PALETTE · 斜線指令全能速查庫</span>
+          <h2>🔍 Slash Commands 即時搜尋與一鍵複製</h2>
+          <p class="section-sub">在 Antigravity 對話框打 <code>/</code> 就能召喚超能力，還支援把多個指令串接使用（例如 <code>/plan /grill-me</code>）。</p>
+        </div>
+      </div>
+
+      <div class="cmd-controls">
+        <input type="search" id="cmdSearch" class="cmd-search" placeholder="搜尋指令或用途，例如：swarm、規劃、旁問、排程..." autocomplete="off" />
+        <div class="tabs" id="cmdCatTabs" style="margin-bottom:0"></div>
+      </div>
+      <div class="cmd-grid" id="cmdGrid"></div>
+    </section>
+
+    <!-- SECTION 6: INTERACTIVE QUIZ -->
+    <section class="section" id="sec-quiz">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">CERTIFICATION CHALLENGE · 情境通關測驗</span>
+          <h2>🏆 6 題實戰驗收：測測你的 Antigravity 段位</h2>
+          <p class="section-sub">把剛學到的 This Computer vs Remote、雙機同步避坑與指令組合馬上應用一次，每題作答立即附詳解！</p>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div id="quizList"></div>
+        <div class="quiz-summary" id="quizSummary">
+          <div>
+            <strong id="quizResultTitle" style="font-size:1.08rem;">尚未完成全部題目</strong>
+            <div style="font-size:0.86rem;color:var(--text-2)" id="quizResultDesc">點選上方選項立即檢驗實力，答對 5 題以上解鎖「實戰認證」！</div>
+          </div>
+          <button type="button" class="btn-secondary" id="resetQuizBtn">↺ 重新挑戰測驗</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        收錄於 <a href="../../index.html">互動網頁總站（Interactive Hub）</a> ·
+        資料驅動架構（<code>data/guide-data.json</code>）支援與 <a href="https://antigravity.google/docs/" target="_blank" rel="noopener">antigravity.google</a> 官方新版隨時同步
+      </p>
+      <p style="margin-top:6px;">最後官方 API 同步日期：<strong id="footerSyncDate">—</strong> · <a href="#top" onclick="openVersionModal();return false;">開啟版本同步中心 ↗</a></p>
+    </footer>
+  </main>
+
+  <!-- VERSION & AUTO-UPDATE MODAL -->
+  <div class="modal-backdrop" id="versionModal" role="dialog" aria-modal="true" aria-labelledby="versionModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="versionModalTitle" style="font-size:1.3rem;font-weight:900;">🔄 官方版本快照與「隨時更新新版」引擎</h3>
+          <p style="font-size:0.84rem;color:var(--muted)" id="modalMetaLine">載入中...</p>
+        </div>
+        <button type="button" class="btn-pill" id="closeVersionModal">✕ 關閉</button>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <h4 style="font-size:0.98rem;font-weight:800;margin-bottom:10px;">📦 已同步之最新產品版本與亮點</h4>
+        <div id="modalReleaseList"></div>
+      </div>
+
+      <div style="padding:18px;border-radius:16px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.32);">
+        <h4 style="font-size:1rem;font-weight:900;margin-bottom:10px;">⚡ 3 種方法，讓本教學網永遠跟上 Antigravity 最新版</h4>
+        <ol class="step-ol" style="margin:8px 0 14px;">
+          <li><strong>全自動雲端排程（附現成範本）</strong>：已附 <code>pages/antigravity-guide/github-action-template.yml</code> 範本（貼到倉庫 <code>.github/workflows/sync-antigravity-guide.yml</code> 即可啟用每週一自動拉取官方 <code>releases.json</code> 並發佈，也可搭配 Antigravity <code>/automation</code> 每週自動更新）。</li>
+          <li><strong>本機 PowerShell 一鍵更新</strong>：在本機執行下列指令，3 秒拉齊最新官方版本並自動推上 GitHub Pages：</li>
+        </ol>
+        <div class="prompt-box" style="margin:10px 0;">
+          <div class="prompt-bar">
+            <span>PowerShell 一鍵同步指令</span>
+            <button type="button" class="copy-btn" data-copy="powershell -ExecutionPolicy Bypass -File C:\Users\lohas\.gemini\antigravity\scratch\interactive-hub\pages\antigravity-guide\sync-latest.ps1 -AutoPush">複製指令</button>
+          </div>
+          <div class="prompt-text">powershell -ExecutionPolicy Bypass -File C:\Users\lohas\.gemini\antigravity\scratch\interactive-hub\pages\antigravity-guide\sync-latest.ps1 -AutoPush</div>
+        </div>
+        <ol class="step-ol" start="3" style="margin:12px 0 10px;">
+          <li><strong>AI 深度更新（新功能大改版專用）</strong>：複製下方指令貼給 Antigravity，它會自動讀完官方最新文件，將新功能翻譯整理並補進教學關卡、模型表與測驗題後自動發佈：</li>
+        </ol>
+        <div class="prompt-box" style="margin:8px 0 0;">
+          <div class="prompt-bar">
+            <span>給 Antigravity 的一鍵深度升級 Prompt</span>
+            <button type="button" class="copy-btn" data-copy="請讀取 https://antigravity.google/api/releases.json 與 https://antigravity.google/docs/models.md，比對 C:\Users\lohas\.gemini\antigravity\scratch\interactive-hub\pages\antigravity-guide\data\guide-data.json，把所有新版功能、新模型與新斜線指令翻譯成繁體中文更新進去，重新產出 guide-data.js 並 commit push 到 GitHub Pages。">複製升級 Prompt</button>
+          </div>
+          <div class="prompt-text">請讀取 https://antigravity.google/api/releases.json 與 https://antigravity.google/docs/models.md，比對 interactive-hub/pages/antigravity-guide/data/guide-data.json，把所有新版功能、新模型與新斜線指令翻譯成繁體中文更新進去，重新產出 guide-data.js 並 commit push 到 GitHub Pages。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已複製到剪貼簿！</div>
+
+  <script src="./data/guide-data.js"></script>
+  <script>
+    let DATA = window.AGY_GUIDE_DATA || null;
+    const STORAGE_DONE = "agy-academy-done-v1";
+    const STORAGE_QUIZ = "agy-academy-quiz-v1";
+
+    let completedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || "[]"));
+    let quizAnswers = JSON.parse(localStorage.getItem(STORAGE_QUIZ) || "{}");
+    let activeTrackFilter = "all";
+    let onlyUndone = false;
+    let activeCmdCat = "全部";
+    let cmdQuery = "";
+    let activeScene = "daily";
+
+    // Toast helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("✅ 已複製到剪貼簿！"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("✅ 已複製到剪貼簿！");
+      }
+    }
+
+    // Theme Toggle (synced with hub-theme)
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem("hub-theme", t);
+      themeIcon.textContent = t === "light" ? "☀️" : "🌙";
+    }
+    applyTheme(localStorage.getItem("hub-theme") || "dark");
+    themeToggle.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "light" ? "dark" : "light");
+    });
+
+    // Inline markdown formatter (**bold** and `code`)
+    function fmt(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+    }
+
+    // ==========================
+    // 1. Decision Wizard
+    // ==========================
+    const wizState = { files: "local", power: "stay", where: "desk" };
+    function renderWizard() {
+      const { files, power, where } = wizState;
+      let rec = {};
+      if (power === "sleep" && files === "cloud") {
+        rec = {
+          tag: "最佳推薦 · 雲端全自動",
+          title: "☁️ 選 Remote（Remote Agents 雲端代理）",
+          desc: "任務完全跑在 Google 管理的隔離雲端容器！你的筆電可以安心關機、出門改用手機開 antigravity.google.com 隨時接續。",
+          steps: [
+            "在 Antigravity App 對話框左下角將執行環境從 This Computer 切換成 Remote（或直接開瀏覽器 antigravity.google.com）。",
+            "建立 Remote Project，點「+ Add Resource」掛載你的 GitHub 倉庫或 lohas007@gmail.com 的 Google Drive 資料夾。",
+            "若是重複性工作，直接輸入 /automation 設排程，關機也會準時完工！"
+          ],
+          note: "💡 資格提醒：Remote Agents 需個人 Google AI Pro / Ultra（或啟用權限之 Workspace Team/PAYG）；免費版與 Plus 尚未開放。"
+        };
+      } else if (power === "sleep" && files === "local") {
+        rec = {
+          tag: "最佳推薦 · 雲端搬移＋混合策略",
+          title: "☁️ 先把檔案推上 GitHub / Drive，再改用 Remote！",
+          desc: "因為你要求「電腦關機後任務還要繼續跑」，而 This Computer 在關機或休眠後必然會中斷。",
+          steps: [
+            "程式碼專案：先推到 GitHub，再於 App 選 Remote > Clone from This Computer 一鍵複製專案到雲端。",
+            "文件素材：存進 lohas007@gmail.com 的 Google Drive，並在 Remote Project 掛載該 Drive 資料夾（小於 8MB 檔案也可直接上傳）。",
+            "若該軟體「絕對只能在本機跑」（如 Blender / 影片算圖），則必須讓電腦保持開機，並改用 Remote Control 在外監控。"
+          ],
+          note: "⚠️ 實務提醒：若要靠本機專屬軟體長時執行，請開啟電腦不休眠設定並搭配 Remote Control。"
+        };
+      } else if (where === "away" && files === "local") {
+        rec = {
+          tag: "最佳推薦 · 跨地遙控本機",
+          title: "📱 選 Remote Control（遠端遙控你的開機電腦）",
+          desc: "你的檔案與本機軟體都在原本電腦上，而你人在外面——Remote Control 讓你用手機或另一台電腦瀏覽器直接操控家裡那台電腦！",
+          steps: [
+            "在主力電腦的 Antigravity App 打開 Settings > Application，開啟「Enable Remote Control」並幫電腦取名（如 home-pc）。",
+            "進階技巧：若想讓 Windows 開機免登入也能連，用系統管理員開 PowerShell 執行 agy remote-control start --name \"home-pc\"。",
+            "在外面打開 antigravity.google.com 登入同一帳號，從左下角實例切換器點選你的電腦即可操作！"
+          ],
+          note: "🔌 注意：手機或遠端瀏覽器可以隨時關閉，但家裡被遙控的主力電腦必須保持開機與連網。"
+        };
+      } else if (where === "away" && files === "cloud") {
+        rec = {
+          tag: "最佳推薦 · 跨裝置無縫零同步",
+          title: "☁️ 選 Remote（Remote Agents 雲端代理）",
+          desc: "檔案已經在雲端，又需要跨地／跨手機操作——直接用 Remote Agents 最爽！免安裝、免擔心電腦沒開、兩地看到 100% 同一份對話歷史。",
+          steps: [
+            "在另一台電腦或手機打開 antigravity.google.com（建議加到手機主畫面接收完成推播）。",
+            "選擇已掛載 GitHub / Google Drive 的 Remote Project 繼續對話。",
+            "未來回到本機想接手修改 GitHub 程式碼，只要在 App 選 Clone from Remote 或 git pull 即可！"
+          ],
+          note: "✨ 兩地工作者的夢幻模式：只要檔案都在 Drive 與 GitHub，永遠不用管檔案同步問題。"
+        };
+      } else {
+        rec = {
+          tag: "最佳推薦 · 完整本機火力",
+          title: "💻 選 This Computer（本機執行）",
+          desc: "你正坐在電腦前且需要完整本機檔案、Python/Node/FFmpeg/Word 工具鏈或本機 MCP 伺服器——This Computer 速度最快、限制最少！",
+          steps: [
+            "確認對話框左下角執行環境顯示為「This Computer」。",
+            "建立 Project 掛載你的本機資料夾（支援一次掛載多個資料夾），搭配 Terminal Sandbox 與 Request Review 安全全速作業。",
+            "完成段落後記得把程式碼 git push 到 GitHub、文件存進 Google Drive，方便另一台電腦隨時無縫接手！"
+          ],
+          note: "🔄 隨時能接力：若中途突然要出門，只要開啟 Remote Control，就能直接用手機接手正在跑的本機任務！"
+        };
+      }
+
+      document.getElementById("wizardResult").innerHTML = `
+        <div>
+          <span class="rec-tag">${rec.tag}</span>
+          <h3 style="margin-top:10px;">${rec.title}</h3>
+          <p style="font-size:0.92rem;color:var(--text-2);margin:8px 0 14px;">${rec.desc}</p>
+          <ul class="wizard-steps">
+            ${rec.steps.map(s => `<li>${fmt(s)}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="wizard-note">${rec.note}</div>
+      `;
+    }
+
+    document.querySelectorAll(".seg-group").forEach(group => {
+      const q = group.dataset.q;
+      group.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          group.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          wizState[q] = btn.dataset.val;
+          renderWizard();
+        });
+      });
+    });
+    renderWizard();
+
+    // ==========================
+    // 2. Dual-PC Sync Blueprint
+    // ==========================
+    const SYNC_SCENARIOS = {
+      cloud: {
+        title: "☁️ 方案 A：Remote Agents 直接掛載 Google Drive（最推薦給純文件與跨地工作）",
+        badge: "零同步延遲 · 兩地對話 100% 一致",
+        points: [
+          "兩地電腦（甚至手機）登入同一帳號開啟 Antigravity App 或 `antigravity.google.com`。",
+          "在 **Remote Project** 直接點 **+ Add Resource > Google Drive** 掛載 `lohas007@gmail.com` 的雲端資料夾（Docs、Sheets、Slides、PDF）。",
+          "同步掛載 Marketplace 的 **Google Drive / Gmail / Docs 外掛**，代理可直接讀取與搜尋雲端資料。",
+          "**最大優勢**：完全不需要管本機同步衝突，兩地看到的專案清單、對話紀錄與雲端自動化排程 100% 一致！"
+        ],
+        svg: `
+          <svg viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="24" width="142" height="72" rx="14" fill="rgba(99,102,241,0.18)" stroke="#6366f1" stroke-width="1.8"/>
+            <text x="87" y="54" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">💻 電腦 A（家裡）</text>
+            <text x="87" y="75" text-anchor="middle" fill="#94a3b8" font-size="11">App / 瀏覽器</text>
+
+            <rect x="16" y="160" width="142" height="72" rx="14" fill="rgba(6,182,212,0.18)" stroke="#06b6d4" stroke-width="1.8"/>
+            <text x="87" y="190" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">💻 電腦 B（公司/外地）</text>
+            <text x="87" y="211" text-anchor="middle" fill="#94a3b8" font-size="11">App / 手機瀏覽器</text>
+
+            <rect x="200" y="74" width="142" height="108" rx="18" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2"/>
+            <text x="271" y="108" text-anchor="middle" fill="currentColor" font-size="13" font-weight="900">☁️ Remote Agents</text>
+            <text x="271" y="129" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">Google 雲端沙盒</text>
+            <text x="271" y="150" text-anchor="middle" fill="#94a3b8" font-size="10.5">對話/專案 100% 共享</text>
+            <text x="271" y="167" text-anchor="middle" fill="#94a3b8" font-size="10.5">關機照樣執行</text>
+
+            <rect x="378" y="42" width="128" height="76" rx="14" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="1.8"/>
+            <text x="442" y="72" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">📁 Google Drive</text>
+            <text x="442" y="92" text-anchor="middle" fill="#f59e0b" font-size="10.5">lohas007@gmail.com</text>
+
+            <rect x="378" y="142" width="128" height="76" rx="14" fill="rgba(168,85,247,0.18)" stroke="#a855f7" stroke-width="1.8"/>
+            <text x="442" y="172" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">🐙 GitHub 倉庫</text>
+            <text x="442" y="192" text-anchor="middle" fill="#c084fc" font-size="10.5">OAuth 自動掛載</text>
+
+            <path d="M158 60 L200 108" stroke="#6366f1" stroke-width="2" stroke-dasharray="5 4"/>
+            <path d="M158 196 L200 148" stroke="#06b6d4" stroke-width="2" stroke-dasharray="5 4"/>
+            <path d="M342 108 L378 82" stroke="#f59e0b" stroke-width="2"/>
+            <path d="M342 148 L378 176" stroke="#a855f7" stroke-width="2"/>
+          </svg>
+        `
+      },
+      mirror: {
+        title: "📂 方案 B：本機軟體作業 + Google Drive 桌面版（適合教案、PPT、PDF、圖片）",
+        badge: "適合需要本機 Python / Word / 影音剪輯",
+        points: [
+          "兩台電腦都安裝 **Google Drive 桌面版（Google Drive for Desktop）**，登入 `lohas007@gmail.com`。",
+          "將「教案／簡報／圖片素材」資料夾設定為 **鏡像（Mirror）或離線可用**，讓兩台電腦保持相同的資料夾結構（例如 `G:\\我的雲端硬碟\\Teaching_Assets`）。",
+          "在 Antigravity App（This Computer 模式）把該素材夾加入 Project，即可直接用本機 Python / Office / 瀏覽器處理檔案，存檔後幾秒自動同步到另一台電腦！",
+          "**鐵律**：此資料夾**只放成品與素材**，絕對不要放含有 `.git` 或 `node_modules` 的程式碼專案！"
+        ],
+        svg: `
+          <svg viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="34" width="150" height="84" rx="14" fill="rgba(99,102,241,0.18)" stroke="#6366f1" stroke-width="1.8"/>
+            <text x="95" y="64" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">💻 電腦 A（本機）</text>
+            <text x="95" y="84" text-anchor="middle" fill="#94a3b8" font-size="10.5">This Computer 模式</text>
+            <text x="95" y="102" text-anchor="middle" fill="#38bdf8" font-size="10.5">Drive 桌面版同步夾</text>
+
+            <rect x="350" y="34" width="150" height="84" rx="14" fill="rgba(6,182,212,0.18)" stroke="#06b6d4" stroke-width="1.8"/>
+            <text x="425" y="64" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">💻 電腦 B（本機）</text>
+            <text x="425" y="84" text-anchor="middle" fill="#94a3b8" font-size="10.5">This Computer 模式</text>
+            <text x="425" y="102" text-anchor="middle" fill="#38bdf8" font-size="10.5">Drive 桌面版同步夾</text>
+
+            <rect x="176" y="156" width="168" height="82" rx="16" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="2"/>
+            <text x="260" y="186" text-anchor="middle" fill="currentColor" font-size="13" font-weight="900">📁 Google Drive 雲端</text>
+            <text x="260" y="205" text-anchor="middle" fill="#f59e0b" font-size="10.5">lohas007@gmail.com</text>
+            <text x="260" y="223" text-anchor="middle" fill="#10b981" font-size="10.5">✅ Word/PPT/PDF/圖片</text>
+
+            <path d="M120 118 L210 156" stroke="#f59e0b" stroke-width="2.2"/>
+            <path d="M400 118 L310 156" stroke="#f59e0b" stroke-width="2.2"/>
+            <text x="260" y="66" text-anchor="middle" fill="#f43f5e" font-size="11.5" font-weight="800">⛔ 禁放 .git 與 .gemini</text>
+            <text x="260" y="86" text-anchor="middle" fill="#94a3b8" font-size="10.5">避免鎖檔與同步衝突</text>
+          </svg>
+        `
+      },
+      git: {
+        title: "⚡ 方案 C：程式與互動網頁黃金雙軌（GitHub + 三檔記憶協議）",
+        badge: "零檔案損毀 · 換電腦 2 秒無縫接棒",
+        points: [
+          "像 `interactive-hub` 這類網頁與程式碼倉庫，兩台電腦都各自 `git clone` 在**本機硬碟（不在 Drive 裡）**。",
+          "每台電腦完成階段工作後，執行 `/同步` 更新 `01_PROGRESS_LOG.md` 與 `02_FILE_INDEX.md`，再 `git commit & push` 上 GitHub。",
+          "走到另一台電腦開工前，只需一行 `git pull`，開新對話叫 Antigravity 讀取進度檔，**不只程式碼同步，連 AI 的專案記憶都 100% 同步**！",
+          "若中途臨時沒帶電腦，還可以直接把這個 GitHub 倉庫掛進 **Remote Agents** 繼續改！"
+        ],
+        svg: `
+          <svg viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="34" width="152" height="86" rx="14" fill="rgba(99,102,241,0.18)" stroke="#6366f1" stroke-width="1.8"/>
+            <text x="96" y="64" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">💻 電腦 A 本機硬碟</text>
+            <text x="96" y="84" text-anchor="middle" fill="#94a3b8" font-size="10.5">工作完：/同步 + git push</text>
+            <text x="96" y="103" text-anchor="middle" fill="#10b981" font-size="10.5">01_PROGRESS_LOG.md</text>
+
+            <rect x="348" y="34" width="152" height="86" rx="14" fill="rgba(6,182,212,0.18)" stroke="#06b6d4" stroke-width="1.8"/>
+            <text x="424" y="64" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">💻 電腦 B 本機硬碟</text>
+            <text x="424" y="84" text-anchor="middle" fill="#94a3b8" font-size="10.5">開工前：git pull</text>
+            <text x="424" y="103" text-anchor="middle" fill="#38bdf8" font-size="10.5">AI 讀進度檔瞬間接手</text>
+
+            <rect x="172" y="156" width="176" height="82" rx="16" fill="rgba(168,85,247,0.2)" stroke="#a855f7" stroke-width="2"/>
+            <text x="260" y="186" text-anchor="middle" fill="currentColor" font-size="13" font-weight="900">🐙 GitHub 雲端倉庫</text>
+            <text x="260" y="206" text-anchor="middle" fill="#c084fc" font-size="10.5">版本歷史＋三檔記憶＋Pages</text>
+            <text x="260" y="224" text-anchor="middle" fill="#94a3b8" font-size="10">同時也能掛載給 Remote Agents</text>
+
+            <path d="M120 120 L212 156" stroke="#a855f7" stroke-width="2.2"/>
+            <path d="M400 120 L308 156" stroke="#06b6d4" stroke-width="2.2"/>
+          </svg>
+        `
+      },
+      rc: {
+        title: "📱 方案 D：主力電腦常駐 + Remote Control（人在 B 地直接操控 A 地電腦）",
+        badge: "連檔案都不用搬 · 享受主力機算力與環境",
+        points: [
+          "把其中一台主力電腦（例如效能最好的桌機）開啟 **Enable Remote Control**（或在 Windows 管理員終端跑 `agy remote-control start --name \"home-pc\"`）。",
+          "人在另一台電腦或外面用手機時，只需打開瀏覽器進 `antigravity.google.com`，從切換器點選 `home-pc`。",
+          "所有指令、檔案、本機安裝好的套件與本機對話紀錄都直接沿用主力機，完全不需要重複安裝兩套環境！",
+          "唯一前提：主力電腦必須保持開機且連網（建議關閉自動休眠）。"
+        ],
+        svg: `
+          <svg viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="22" y="76" width="146" height="106" rx="16" fill="rgba(6,182,212,0.18)" stroke="#06b6d4" stroke-width="2"/>
+            <text x="95" y="108" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">📱 B 地電腦 / 手機</text>
+            <text x="95" y="129" text-anchor="middle" fill="#38bdf8" font-size="10.5">antigravity.google.com</text>
+            <text x="95" y="150" text-anchor="middle" fill="#94a3b8" font-size="10.5">免安裝、隨時批核</text>
+
+            <rect x="206" y="96" width="108" height="66" rx="14" fill="rgba(99,102,241,0.2)" stroke="#6366f1" stroke-width="1.8"/>
+            <text x="260" y="125" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">🔒 加密反向通道</text>
+            <text x="260" y="144" text-anchor="middle" fill="#94a3b8" font-size="10">即時雙向串流</text>
+
+            <rect x="352" y="58" width="148" height="142" rx="16" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2"/>
+            <text x="426" y="92" text-anchor="middle" fill="currentColor" font-size="13" font-weight="900">🖥️ 主力電腦 A</text>
+            <text x="426" y="114" text-anchor="middle" fill="#10b981" font-size="10.5" font-weight="700">保持開機連網</text>
+            <text x="426" y="137" text-anchor="middle" fill="#94a3b8" font-size="10.5">完整本機檔案/工具</text>
+            <text x="426" y="157" text-anchor="middle" fill="#94a3b8" font-size="10.5">Drive + 本機 MCP</text>
+            <text x="426" y="177" text-anchor="middle" fill="#94a3b8" font-size="10.5">完整對話歷史</text>
+
+            <path d="M168 129 L206 129" stroke="#06b6d4" stroke-width="2.4"/>
+            <path d="M314 129 L352 129" stroke="#10b981" stroke-width="2.4"/>
+          </svg>
+        `
+      }
+    };
+
+    function renderSync(key) {
+      const s = SYNC_SCENARIOS[key];
+      document.getElementById("syncView").innerHTML = `
+        <div>
+          <span class="pill-mini pill-cyan" style="margin-bottom:10px;">${s.badge}</span>
+          <h3 style="font-size:1.22rem;font-weight:900;margin-bottom:12px;">${s.title}</h3>
+          <ol class="step-ol" style="margin:0;">
+            ${s.points.map(p => `<li>${fmt(p)}</li>`).join("")}
+          </ol>
+        </div>
+        <div class="svg-box">${s.svg}</div>
+      `;
+    }
+
+    document.getElementById("syncTabs").querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("syncTabs").querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderSync(btn.dataset.sync);
+      });
+    });
+    renderSync("cloud");
+
+    // ==========================
+    // 3. HUD & Curriculum
+    // ==========================
+    function getAllModules() {
+      return (DATA.tracks || []).flatMap(t => t.modules);
+    }
+
+    function updateHud() {
+      const total = getAllModules().length;
+      const done = completedSet.size;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById("statCompleted").textContent = `${done} / ${total}`;
+      document.getElementById("xpPercent").textContent = `${pct}% 完成`;
+      document.getElementById("hudProgressBar").style.width = `${pct}%`;
+      document.getElementById("topXpFill").style.width = `${pct}%`;
+
+      let rank = "🌱 軌道見習生";
+      if (done >= 16) rank = "⚡ Antigravity 宗師";
+      else if (done >= 11) rank = "🌐 雲端指揮官";
+      else if (done >= 5) rank = "🚀 進階操控師";
+      document.getElementById("rankBadge").textContent = rank;
+
+      const quizTotal = (DATA.quiz || []).length;
+      const quizCorrect = (DATA.quiz || []).filter((q, idx) => quizAnswers[idx] === q.answer).length;
+      document.getElementById("statQuiz").textContent = `${quizCorrect} / ${quizTotal}`;
+    }
+
+    function renderTracks() {
+      const container = document.getElementById("tracksContainer");
+      const tracks = (DATA.tracks || []).filter(t => activeTrackFilter === "all" || t.id === activeTrackFilter);
+
+      let html = "";
+      tracks.forEach(track => {
+        const visibleMods = track.modules.filter(m => !onlyUndone || !completedSet.has(m.id));
+        if (!visibleMods.length) return;
+
+        const trackDone = track.modules.filter(m => completedSet.has(m.id)).length;
+        html += `
+          <div class="track-group">
+            <div class="track-banner" style="--track-color:${track.color}">
+              <div>
+                <h3><span>${track.icon}</span> ${track.level}｜${track.badge}</h3>
+                <p>${track.tagline}</p>
+              </div>
+              <span class="pill-mini pill-cyan">${trackDone} / ${track.modules.length} 完成</span>
+            </div>
+            <div class="module-list">
+              ${visibleMods.map((m, idx) => {
+                const isDone = completedSet.has(m.id);
+                const autoOpen = (track.id === "beginner" && idx === 0 && completedSet.size === 0) ? " open" : "";
+                return `
+                  <article class="module-card${isDone ? " done" : ""}${autoOpen}" data-mid="${m.id}">
+                    <div class="module-head" data-toggle="${m.id}">
+                      <div class="module-head-left">
+                        <button type="button" class="check-circle" data-check="${m.id}" title="標記已完成">✓</button>
+                        <div>
+                          <div class="module-title">${m.title}</div>
+                          <div class="module-meta">⏱️ 預估 ${m.duration} · 🎯 ${m.goal}</div>
+                        </div>
+                      </div>
+                      <span class="chev">▾</span>
+                    </div>
+                    <div class="module-body">
+                      <div class="goal-box"><strong>🎯 學完這關你能做到：</strong>${m.goal}</div>
+                      <ol class="step-ol">
+                        ${m.steps.map(s => `<li>${fmt(s)}</li>`).join("")}
+                      </ol>
+                      <div class="prompt-box">
+                        <div class="prompt-bar">
+                          <span>📋 實戰範例 Prompt（可直接複製貼給 Antigravity）</span>
+                          <button type="button" class="copy-btn" data-copy="${m.prompt.replace(/"/g, '&quot;')}">一鍵複製</button>
+                        </div>
+                        <div class="prompt-text">${m.prompt.replace(/</g, "&lt;")}</div>
+                      </div>
+                      <div class="tip-box"><strong>💡 老手避坑心法：</strong>${fmt(m.tip)}</div>
+                      <div class="module-foot">
+                        <button type="button" class="done-btn" data-check="${m.id}">
+                          ${isDone ? "✅ 已實作完成（點擊取消）" : "☐ 標記這關實作完成"}
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html || `<div class="panel" style="text-align:center;color:var(--muted);">🎉 太神了！這個篩選分類的關卡你已經全部完成！</div>`;
+    }
+
+    document.getElementById("tracksContainer").addEventListener("click", (e) => {
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        e.stopPropagation();
+        copyText(copyBtn.dataset.copy);
+        return;
+      }
+      const checkBtn = e.target.closest("[data-check]");
+      if (checkBtn) {
+        e.stopPropagation();
+        const id = checkBtn.dataset.check;
+        if (completedSet.has(id)) completedSet.delete(id);
+        else {
+          completedSet.add(id);
+          showToast("🎉 關卡完成！經驗值 +1");
+        }
+        localStorage.setItem(STORAGE_DONE, JSON.stringify([...completedSet]));
+        updateHud();
+        renderTracks();
+        return;
+      }
+      const head = e.target.closest("[data-toggle]");
+      if (head) {
+        head.closest(".module-card").classList.toggle("open");
+      }
+    });
+
+    document.getElementById("trackFilterTabs").querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("trackFilterTabs").querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTrackFilter = btn.dataset.track;
+        renderTracks();
+      });
+    });
+
+    document.getElementById("toggleUndoneBtn").addEventListener("click", (e) => {
+      onlyUndone = !onlyUndone;
+      e.currentTarget.classList.toggle("highlight", onlyUndone);
+      e.currentTarget.textContent = onlyUndone ? "✅ 目前僅顯示未完成" : "只顯示未完成關卡";
+      renderTracks();
+    });
+
+    // ==========================
+    // 4. Models Advisor
+    // ==========================
+    const SCENE_MAP = {
+      daily: ["Orchestrator（雙模型協作）"],
+      hard: ["Gemini Neon", "Gemini Carbon"],
+      fast: ["Gemini Helium", "Gemini Hydrogen"],
+      creative: ["Claude Opus 5.5 / Sonnet 5.5", "Orchestrator（雙模型協作）"]
+    };
+
+    function renderModels() {
+      const targets = SCENE_MAP[activeScene] || [];
+      document.getElementById("modelsGrid").innerHTML = (DATA.models || []).map(m => {
+        const hit = targets.includes(m.name);
+        return `
+          <div class="model-card${hit ? " spotlight" : ""}" style="--m-color:${m.color}">
+            <div class="model-top">
+              <h3>${m.name}</h3>
+              <span class="model-tier">${hit ? "⭐ 情境首選" : m.tier}</span>
+            </div>
+            <div class="model-meta">
+              <span>🎫 方案：${m.plans}</span>
+              <span>🧠 思考強度：${m.thinking}</span>
+              <span>📏 上下文：${m.context}</span>
+            </div>
+            <p>${m.bestFor}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("modelScenarios").querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("modelScenarios").querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeScene = btn.dataset.scene;
+        renderModels();
+      });
+    });
+
+    // ==========================
+    // 5. Slash Commands Palette
+    // ==========================
+    function renderCmdCats() {
+      const cats = ["全部", ...new Set((DATA.commands || []).map(c => c.cat))];
+      const wrap = document.getElementById("cmdCatTabs");
+      wrap.innerHTML = cats.map(c => `<button type="button" class="tab-btn${c === activeCmdCat ? " active" : ""}" data-cat="${c}">${c}</button>`).join("");
+      wrap.querySelectorAll(".tab-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          activeCmdCat = b.dataset.cat;
+          renderCmdCats();
+          renderCommands();
+        });
+      });
+    }
+
+    function renderCommands() {
+      const q = cmdQuery.trim().toLowerCase();
+      const list = (DATA.commands || []).filter(c => {
+        const catOk = activeCmdCat === "全部" || c.cat === activeCmdCat;
+        const text = `${c.cmd} ${c.cat} ${c.desc} ${c.example}`.toLowerCase();
+        return catOk && (!q || text.includes(q));
+      });
+      document.getElementById("cmdGrid").innerHTML = list.map(c => `
+        <div class="cmd-card">
+          <div class="cmd-head">
+            <span class="cmd-name">${c.cmd}</span>
+            <span class="cmd-surface">${c.surfaces}</span>
+          </div>
+          <p class="cmd-desc">${c.desc}</p>
+          <div class="cmd-ex">
+            <code title="${c.example.replace(/"/g, '&quot;')}">${c.example}</code>
+            <button type="button" class="copy-btn" data-copy="${c.example.replace(/"/g, '&quot;')}">複製</button>
+          </div>
+        </div>
+      `).join("") || `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);">找不到符合的指令，試著清空關鍵字。</div>`;
+    }
+
+    document.getElementById("cmdSearch").addEventListener("input", (e) => {
+      cmdQuery = e.target.value;
+      renderCommands();
+    });
+    document.getElementById("cmdGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-copy]");
+      if (btn) copyText(btn.dataset.copy);
+    });
+
+    // ==========================
+    // 6. Quiz
+    // ==========================
+    function renderQuiz() {
+      const list = DATA.quiz || [];
+      document.getElementById("quizList").innerHTML = list.map((item, idx) => {
+        const chosen = quizAnswers[idx];
+        const answered = chosen !== undefined;
+        return `
+          <div class="quiz-item">
+            <div class="quiz-q">Q${idx + 1}. ${item.q}</div>
+            <div class="quiz-opts">
+              ${item.options.map((opt, oi) => {
+                let cls = "quiz-opt";
+                if (answered) {
+                  if (oi === item.answer) cls += " correct";
+                  else if (oi === chosen) cls += " wrong";
+                }
+                return `<button type="button" class="${cls}" data-q="${idx}" data-o="${oi}" ${answered ? "disabled" : ""}>${String.fromCharCode(65 + oi)}. ${opt}</button>`;
+              }).join("")}
+            </div>
+            <div class="quiz-explain${answered ? " show" : ""}">
+              <strong>${chosen === item.answer ? "✅ 答對了！" : "❌ 再記一下關鍵點："}</strong> ${item.explain}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const answeredCount = Object.keys(quizAnswers).length;
+      const correctCount = list.filter((q, idx) => quizAnswers[idx] === q.answer).length;
+      const titleEl = document.getElementById("quizResultTitle");
+      const descEl = document.getElementById("quizResultDesc");
+
+      if (answeredCount === 0) {
+        titleEl.textContent = "準備好驗收實力了嗎？";
+        descEl.textContent = "點選上方選項立即取得詳解，答對 5 題以上解鎖「Antigravity 實戰認證」！";
+      } else if (answeredCount < list.length) {
+        titleEl.textContent = `作答進度：${answeredCount} / ${list.length} 題（目前已答對 ${correctCount} 題）`;
+        descEl.textContent = "繼續完成剩餘題目查看最終段位評級！";
+      } else {
+        const badge = correctCount >= 5 ? "🏆 滿分級實戰大師！" : correctCount >= 3 ? "🚀 進階熟練駕駛員！" : "🌱 建議回頭複習第 1～3 區！";
+        titleEl.textContent = `${badge} 最終得分：${correctCount} / ${list.length}`;
+        descEl.textContent = correctCount >= 5
+          ? "你已徹底掌握 This Computer vs Remote、雙機同步與指令組合技，可以放心把日常與複雜專案交給 Antigravity！"
+          : "點開每一題的解析並複習對應關卡，馬上就能 100% 融會貫通。";
+      }
+      updateHud();
+    }
+
+    document.getElementById("quizList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".quiz-opt");
+      if (!btn || btn.disabled) return;
+      const q = Number(btn.dataset.q);
+      const o = Number(btn.dataset.o);
+      quizAnswers[q] = o;
+      localStorage.setItem(STORAGE_QUIZ, JSON.stringify(quizAnswers));
+      renderQuiz();
+    });
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      quizAnswers = {};
+      localStorage.removeItem(STORAGE_QUIZ);
+      renderQuiz();
+      showToast("↺ 已重置測驗，重新挑戰！");
+    });
+
+    // ==========================
+    // 7. Version Modal & Meta
+    // ==========================
+    const modal = document.getElementById("versionModal");
+    function openVersionModal() { modal.classList.add("open"); }
+    function closeVersionModal() { modal.classList.remove("open"); }
+
+    document.getElementById("openVersionModal").addEventListener("click", openVersionModal);
+    document.getElementById("heroVersionBtn").addEventListener("click", openVersionModal);
+    document.getElementById("closeVersionModal").addEventListener("click", closeVersionModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeVersionModal();
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) copyText(copyBtn.dataset.copy);
+    });
+
+    function renderMetaAndVersions() {
+      const m = DATA.meta || {};
+      const rels = DATA.latestReleases || [];
+      const appRel = rels.find(r => r.id === "hub");
+
+      document.getElementById("topVersionLabel").textContent = appRel ? `v${appRel.version} 更新中心` : "版本中心";
+      document.getElementById("heroSyncText").textContent = `官方 API 已同步 (${m.lastSyncedAt || "—"}) · App v${appRel ? appRel.version : "—"}`;
+      document.getElementById("statDocs").textContent = m.officialDocsCount || 162;
+      document.getElementById("footerSyncDate").textContent = m.lastSyncedAt || "—";
+
+      document.getElementById("heroVersionChips").innerHTML = rels.slice(0, 4).map(r =>
+        `<span class="version-chip">${r.name}: <strong>${r.version}</strong></span>`
+      ).join("");
+
+      document.getElementById("modalMetaLine").textContent =
+        `最後同步日期：${m.lastSyncedAt || "—"} ｜ 官方文件總數：${m.officialDocsCount || "—"} 篇 ｜ API Hash：${(m.releasesContentHash || "").slice(0, 22)}...`;
+
+      document.getElementById("modalReleaseList").innerHTML = rels.map(r => `
+        <div class="release-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <strong>${r.name}</strong>
+              <span class="pill-mini pill-cyan" style="margin-left:6px;">${r.version}</span>
+              <span style="font-size:0.78rem;color:var(--muted);margin-left:6px;">${r.date}</span>
+            </div>
+            <a href="${r.url}" target="_blank" rel="noopener" style="font-size:0.8rem;color:var(--cyan);font-weight:700;text-decoration:none;">官方日誌 ↗</a>
+          </div>
+          <ul>
+            ${(r.highlights || []).map(h => `<li>${fmt(h)}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    // Boot: prefer live guide-data.json over HTTP, fall back to guide-data.js for file://
+    async function boot() {
+      try {
+        const res = await fetch("./data/guide-data.json", { cache: "no-store" });
+        if (res.ok) DATA = await res.json();
+      } catch (_) {
+        // file:// offline fallback uses window.AGY_GUIDE_DATA
+      }
+      if (!DATA) {
+        document.body.innerHTML = "<div style='padding:40px;text-align:center'>無法載入教學資料，請確認 data/guide-data.json 或 guide-data.js 存在。</div>";
+        return;
+      }
+      renderMetaAndVersions();
+      renderTracks();
+      renderModels();
+      renderCmdCats();
+      renderCommands();
+      renderQuiz();
+      updateHud();
+    }
+
+    boot();
+  </script>
+</body>
+</html>

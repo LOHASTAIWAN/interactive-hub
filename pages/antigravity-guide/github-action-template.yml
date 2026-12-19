@@ -1,0 +1,80 @@
+name: Sync Antigravity Guide Latest Releases
+
+on:
+  schedule:
+    # 每週一台灣時間 09:00（UTC 01:00）自動檢查 Antigravity 官方最新版本
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync official releases.json & learning-index.json
+        run: |
+          python3 - << 'PY'
+          import json, urllib.request, datetime
+          from pathlib import Path
+
+          def fetch_json(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "interactive-hub-sync/1.0"})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return json.loads(r.read().decode("utf-8"))
+
+          releases = fetch_json("https://antigravity.google/api/releases.json")
+          learning = fetch_json("https://antigravity.google/api/learning-index.json")
+
+          json_path = Path("pages/antigravity-guide/data/guide-data.json")
+          js_path = Path("pages/antigravity-guide/data/guide-data.js")
+          guide = json.loads(json_path.read_text(encoding="utf-8"))
+
+          old_hash = guide["meta"].get("releasesContentHash", "")
+          new_hash = releases.get("contentHash", "")
+          today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d")
+
+          guide["meta"]["lastSyncedAt"] = today
+          guide["meta"]["releasesContentHash"] = new_hash
+          guide["meta"]["officialDocsCount"] = len(learning.get("docs", []))
+
+          latest = releases.get("latest", {})
+          for item in guide.get("latestReleases", []):
+              src = latest.get(item["id"])
+              if not src:
+                  continue
+              if item["id"] == "vscode":
+                  new_ver = f"VS Code {src['version']}"
+              elif item["id"] == "models":
+                  new_ver = " ".join(w.capitalize() for w in str(src["version"]).split("-"))
+              else:
+                  new_ver = str(src["version"])
+              if item.get("version") != new_ver:
+                  item["version"] = new_ver
+                  item["date"] = src.get("date", item.get("date"))
+                  if src.get("url"):
+                      item["url"] = "https://antigravity.google" + src["url"]
+                  if src.get("highlights"):
+                      item["highlights"] = src["highlights"][:5]
+
+          out = json.dumps(guide, ensure_ascii=False, indent=2)
+          json_path.write_text(out + "\n", encoding="utf-8")
+          js_path.write_text(f"window.AGY_GUIDE_DATA = {out};\n", encoding="utf-8")
+          print(f"Synced OK | old={old_hash[:18]} | new={new_hash[:18]} | docs={guide['meta']['officialDocsCount']}")
+          PY
+
+      - name: Commit and push if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pages/antigravity-guide/data/guide-data.json pages/antigravity-guide/data/guide-data.js
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(antigravity-guide): auto-sync official releases"
+            git push
+          else
+            echo "No changes to commit."
+          fi

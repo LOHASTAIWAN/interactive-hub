@@ -1,8 +1,19 @@
 {
   "siteTitle": "互動網頁總站",
   "siteSubtitle": "整合教學、科普、筆記與專題的生動互動網頁收藏庫",
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-19",
   "pages": [
+    {
+      "slug": "antigravity-guide",
+      "title": "Google Antigravity 終極實戰學院（入門→進階→專業）",
+      "category": "AI 工具教學",
+      "tags": ["Antigravity", "This Computer vs Remote", "Google Drive 雙機同步", "自動更新"],
+      "summary": "手把手 4 階段 × 16 關實戰地圖！內含 This Computer vs Remote 互動決策精靈、兩地電腦×Google Drive 零衝突同步藍圖、最新模型選配器、斜線指令速查、實戰測驗，以及對接官方 API 的隨時自動更新引擎。",
+      "date": "2026-12-19",
+      "path": "pages/antigravity-guide/index.html",
+      "icon": "🚀",
+      "accent": "#06b6d4"
+    },
     {
       "slug": "welcome-demo",
       "title": "互動網頁總站使用指南（範例頁）",
